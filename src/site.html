@@ -301,14 +301,20 @@ html,dialog,form,input,textarea,select,button{color-scheme:only light!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.tick{height:auto;padding:14px 0}.tick ul{flex-wrap:wrap;flex:auto}.tick ul+ul{display:none}}
 .tps{background:var(--sea)}.tps .lead{max-width:44em}
 .tg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,3vw,44px)}
-.tpc{position:relative;scroll-margin-top:84px;display:flex;flex-direction:column;border-radius:var(--r);padding:clamp(20px,1.9vw,28px);background:#fff;transition:transform .3s}.tpc:hover{transform:translateY(-5px)}
-.tpc h3{font-size:clamp(23px,1.75vw,27px);font-weight:600;letter-spacing:-.035em;line-height:1.1;padding-right:52px;hyphens:auto;hyphenate-limit-chars:16 6 6;overflow-wrap:break-word}.tpc h3 a{text-decoration:none}.tpc h3 a::before{content:"";position:absolute;inset:0;border-radius:var(--r)}
-.tpc h3 a:focus-visible{outline:0}.tpc:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-.tpc h3::after{content:"";position:absolute;right:clamp(16px,1.6vw,24px);top:clamp(16px,1.6vw,24px);width:42px;height:42px;border-radius:50%;background:var(--peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='none' stroke='%232b2350' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 27 27 15M17 15h10v10'/%3E%3C/svg%3E")}
-.tpc>p{margin-top:12px;line-height:1.42;max-width:34em}
-.tpc ul{margin-top:auto;padding-top:18px;font-size:15.5px;line-height:1.3}.tpc li{padding:9px 0;border-top:1px solid var(--rule2)}
-.wide{grid-column:span 2;padding:clamp(22px,2.6vw,38px)}.wide h3{font-size:clamp(27px,2.7vw,42px);line-height:1.04}.wide ul{display:flex;flex-wrap:wrap;gap:8px}.wide li{border:0;background:var(--pal2);border-radius:99px;padding:8px 15px}
-#topic-ai{background:var(--ink);color:#fff}#topic-ai li{background:var(--panel)}#topic-automation,#topic-marketing{background:var(--pale)}#topic-automation h3::after,#topic-marketing h3::after{background-color:#fff}
+.tpc{position:relative;scroll-margin-top:84px;display:flex;flex-direction:column;border-radius:var(--r);background:#fff;transition:transform .25s,box-shadow .25s}.tpc:not([open]):hover{transform:translateY(-5px);box-shadow:0 20px 40px -22px rgba(35,28,69,.5)}
+.tpc::details-content{flex:none}.tpc:not([open])>summary{flex:1;height:100%}
+.tpc summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;padding:clamp(20px,1.9vw,28px);border-radius:var(--r)}.tpc summary::-webkit-details-marker{display:none}.tpc summary:focus-visible{outline:3px solid var(--peach);outline-offset:-5px}
+.tpc h3{font-size:clamp(23px,1.75vw,27px);font-weight:600;letter-spacing:-.035em;line-height:1.1;padding-right:52px;hyphens:auto;hyphenate-limit-chars:16 6 6;overflow-wrap:break-word}
+.tpc h3::after{content:"";position:absolute;right:clamp(16px,1.6vw,24px);top:clamp(16px,1.6vw,24px);width:44px;height:44px;border-radius:50%;background:linear-gradient(var(--ink),var(--ink)) center/18px 2.6px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2.6px 18px no-repeat,var(--peach);transition:transform .3s}.tpc[open] h3::after{transform:rotate(45deg)}
+.sp{display:block;margin-top:12px;line-height:1.42;max-width:36em}
+.ls{display:block;margin-top:auto;padding-top:18px;font-size:15.5px;line-height:1.3}.ls>span{display:block;padding:9px 0;border-top:1px solid var(--rule2)}
+.more{display:block;margin-top:14px;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--peach);text-underline-offset:6px}.more .cl,.tpc[open] .more .op{display:none}.tpc[open] .more .cl{display:inline}
+.wide{grid-column:span 2}.wide summary{padding:clamp(22px,2.6vw,38px)}.wide h3{font-size:clamp(27px,2.7vw,42px);line-height:1.04}.wide .ls{display:flex;flex-wrap:wrap;gap:8px}.wide .ls>span{border:0;background:var(--pal2);border-radius:99px;padding:8px 15px}
+#topic-ai{background:var(--ink);color:#fff}#topic-ai .ls>span{background:var(--panel)}#topic-automation,#topic-marketing{background:var(--pale)}#topic-automation:not([open]) h3::after,#topic-marketing:not([open]) h3::after{background-color:#fff}#topic-automation .more,#topic-marketing .more{text-decoration-color:var(--ink)}
+#lead{scroll-margin-top:90px}.tg2{grid-auto-flow:dense}.tpc[open]{grid-column:1/-1}.tpc[open] .viz,.tpc[open] .ls{display:none}.tpc[open] h3{font-size:clamp(27px,2.7vw,42px)}.tpc[open] summary{padding:clamp(22px,2.6vw,38px);padding-bottom:18px}
+.bd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding:0 clamp(22px,2.6vw,38px) clamp(22px,2.6vw,38px);align-items:stretch}.bd b{display:block;font-weight:600;font-size:15px;margin-bottom:8px;opacity:.8}.bd p{line-height:1.45}.bd .btn{margin-top:22px}
+.ks{background:var(--sea);color:var(--ink);border-radius:22px;padding:20px 22px}.ks strong{display:block;font-weight:600;font-size:clamp(25px,2.2vw,34px);line-height:1.08;letter-spacing:-.04em;margin-bottom:10px}#topic-automation .ks,#topic-marketing .ks{background:#fff}
+@media(prefers-reduced-motion:no-preference){.tpc[open] .bd{animation:bdin .35s ease-out}@keyframes bdin{from{opacity:0;transform:translateY(-10px)}}}
 .viz{margin-top:24px;border-radius:22px;padding:14px;background:var(--pal2)}
 .kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kan>span{background:#fff;border-radius:15px;padding:11px;display:grid;gap:7px;min-height:150px;align-content:start}.kan b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}.kan i{display:block;height:32px;border-radius:10px;background:linear-gradient(var(--rule2),var(--rule2)) 10px 9px/52% 5px no-repeat,linear-gradient(var(--rule),var(--rule)) 10px 19px/34% 5px no-repeat,var(--pal2)}.kan>span:last-child i{background-color:var(--peach)}
 .bub{display:flex;flex-direction:column;gap:6px;background:var(--panel)}.bub>span{align-self:flex-start;max-width:88%;background:#fff;color:var(--ink);border-radius:17px 17px 17px 5px;padding:7px 14px;font-size:15px;line-height:1.35}.bub .me{align-self:flex-end;background:var(--peach);border-radius:17px 17px 5px 17px}
@@ -317,7 +323,8 @@ html,dialog,form,input,textarea,select,button{color-scheme:only light!important}
 .dd{position:relative}.dd>a{display:block}.dd>div{position:absolute;width:max-content;left:50%;top:100%;transform:translate(-50%,6px);background:#fff;border-radius:22px;padding:10px;box-shadow:0 18px 44px -14px rgba(35,28,69,.42);display:grid;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.dd>div a{display:flex;align-items:center;min-height:44px;padding:8px 16px;line-height:1.2}.dd>div::before{content:"";position:absolute;inset:-16px 0 auto;height:16px}.dd:hover>div,.dd:focus-within>div{opacity:1;visibility:visible}.dd>div a{border-radius:14px}.dd>div a:hover{background:var(--pal2);text-decoration:none}
 @media(max-width:1120px){.tg2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.wide{grid-column:auto}.tg2{grid-template-columns:minmax(0,1fr);gap:12px}.wide .viz{margin-top:18px}}
-@media(max-width:760px){.tpc ul,.wide ul{display:block;padding-top:16px;line-height:1.5}.tpc li,.wide li,#topic-ai li{display:inline;padding:0;border:0;background:none;font-weight:500}.tpc li+li::before{content:" · "}}
+@media(max-width:900px){.bd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.ls,.wide .ls{display:block;padding-top:16px;line-height:1.5}.ls>span,.wide .ls>span,#topic-ai .ls>span{display:inline;padding:0;border:0;background:none;font-weight:500}.ls>span+span::before{content:" · "}.bd .btn{width:100%}}
 @media(max-width:560px){.own1 .btn{width:100%}.kan{gap:6px}.kan>span{padding:9px;min-height:132px}.kan b{font-size:13px}}
 </style>
 </head>
@@ -348,12 +355,12 @@ html,dialog,form,input,textarea,select,button{color-scheme:only light!important}
 </div></section>
 
 <section class="tps" id="solutions"><div class="in"><h2 data-i="tpH">Будь-яка задача. Будь-яка сфера.</h2><p class="lead" data-i="tpP">Шість напрямів, з яких складаємо рішення саме під вас. Можна один, можна все разом.</p>
-<div class="tg2"><article class="tpc wide" id="topic-crm"><h3><a href="#start" data-tab="1" data-tp="0" data-i="s0t">Впровадження й налаштування CRM</a></h3><p data-i="s0p">Усі заявки, угоди й завдання в одному місці. Налаштуємо з нуля або наведемо лад у вашій.</p><span class="viz kan" aria-hidden="true"><span><b data-i="ps0">Заявка</b><i></i><i></i><i></i></span><span><b data-i="ps1">Рахунок</b><i></i><i></i></span><span><b data-i="ps2">Оплата</b><i></i></span></span><ul><li data-i="s0a">Воронка під ваші продажі</li><li data-i="s0b">Заявки з усіх каналів</li><li data-i="s0c">База без дублів</li></ul></article>
-<article class="tpc wide" id="topic-ai"><h3><a href="#start" data-tab="1" data-tp="1" data-i="s1t">Чат-боти та AI-агенти</a></h3><p data-i="s1p">Відповідають, консультують, приймають замовлення й записують клієнтів, навіть коли всі сплять.</p><span class="viz bub" aria-hidden="true"><span class="me" data-i="pc0">Добрий вечір! Ще працюєте?</span><span data-i="pc1">Так, я на зв’язку. Чим допомогти?</span><span class="me" data-i="pc2">Хочу записатися на завтра</span><span data-i="pc3">Записав на 11:00. Чекаємо на вас!</span></span><ul><li data-i="s1a">Продажі та підтримка</li><li data-i="s1b">Telegram і WhatsApp</li><li data-i="s1c">Помічники для команди</li></ul></article>
-<article class="tpc" id="topic-automation"><h3><a href="#start" data-tab="1" data-tp="2" data-i="s2t">Автоматизація процесів</a></h3><p data-i="s2p">Програми обмінюються даними самі. Люди більше не переносять цифри вручну.</p><ul><li data-i="s2a">CRM, каса, склад, облік</li><li data-i="s2b">Документи й таблиці</li><li data-i="s2c">Нагадування та сповіщення</li></ul></article>
-<article class="tpc" id="topic-sales"><h3><a href="#start" data-tab="1" data-tp="3" data-i="s3t">Контроль продажів і звітність</a></h3><p data-i="s3p">Видно, де зупинилися угоди, що сказали клієнту і який наступний крок.</p><ul><li data-i="s3a">Розбір дзвінків і чатів</li><li data-i="s3b">Готовий звіт щоранку</li><li data-i="s3c">Показники відділу</li></ul></article>
-<article class="tpc" id="topic-team"><h3><a href="#start" data-tab="1" data-tp="4" data-i="s4t">Підбір і навчання команди</a></h3><p data-i="s4p">Знаходимо потрібних людей і допомагаємо їм швидше дати результат.</p><ul><li data-i="s4a">Підбір персоналу</li><li data-i="s4b">Адаптація новачків</li><li data-i="s4c">Навчання менеджерів</li></ul></article>
-<article class="tpc" id="topic-marketing"><h3><a href="#start" data-tab="1" data-tp="5" data-i="s5t">Маркетинг, таргет і SMM</a></h3><p data-i="s5p">Приводимо клієнтів і показуємо, яка реклама справді принесла продажі.</p><ul><li data-i="s5a">Таргетована реклама</li><li data-i="s5b">Ведення соцмереж</li><li data-i="s5c">Аналітика реклами</li></ul></article>
+<div class="tg2"><details class="tpc wide" id="topic-crm" name="topic"><summary><h3 data-i="s0t">Впровадження й налаштування CRM</h3><span class="sp" data-i="s0p">Усі заявки, угоди й завдання в одному місці. Налаштуємо з нуля або наведемо лад у вашій.</span><span class="viz kan" aria-hidden="true"><span><b data-i="ps0">Заявка</b><i></i><i></i><i></i></span><span><b data-i="ps1">Рахунок</b><i></i><i></i></span><span><b data-i="ps2">Оплата</b><i></i></span></span><span class="ls"><span data-i="s0a">Воронка під ваші продажі</span><span data-i="s0b">Заявки з усіх каналів</span><span data-i="s0c">База без дублів</span></span><span class="more"><span class="op" data-i="tl0">Натисніть, щоб побачити деталі</span><span class="cl" data-i="tl1">Згорнути</span></span></summary><div class="bd"><div><b data-i="tl2">Що робимо</b><p data-i="s0w">Малюємо шлях клієнта, підбираємо або допрацьовуємо CRM, підключаємо сайт, месенджери й телефон, переносимо базу й навчаємо команду.</p></div><div class="ks"><b data-i="tl3">Реальний кейс</b><strong data-i="s0r">−90% дублів</strong><p data-i="s0k">Виробнича компанія. Заявки з різних джерел розбирали вручну. Тепер заявка доходить до менеджера до 5 хвилин замість 2–3 годин.</p></div><div><b data-i="tl6">Що отримаєте ви</b><p data-i="s0g">Жодна заявка не губиться, а ви бачите всі угоди з телефона.</p><a class="btn" href="#start" data-tab="1" data-tp="0" data-i="b7">Обговорити мою задачу</a></div></div></details>
+<details class="tpc wide" id="topic-ai" name="topic"><summary><h3 data-i="s1t">Чат-боти та AI-агенти</h3><span class="sp" data-i="s1p">Відповідають, консультують, приймають замовлення й записують клієнтів, навіть коли всі сплять.</span><span class="viz bub" aria-hidden="true"><span class="me" data-i="pc0">Добрий вечір! Ще працюєте?</span><span data-i="pc1">Так, я на зв’язку. Чим допомогти?</span><span class="me" data-i="pc2">Хочу записатися на завтра</span><span data-i="pc3">Записав на 11:00. Чекаємо на вас!</span></span><span class="ls"><span data-i="s1a">Продажі та підтримка</span><span data-i="s1b">Telegram і WhatsApp</span><span data-i="s1c">Помічники для команди</span></span><span class="more"><span class="op" data-i="tl0">Натисніть, щоб побачити деталі</span><span class="cl" data-i="tl1">Згорнути</span></span></summary><div class="bd"><div><b data-i="tl2">Що робимо</b><p data-i="s1w">Навчаємо бота на ваших цінах, умовах і частих запитаннях, підключаємо CRM, касу чи оплату й налаштовуємо передачу розмови людині.</p></div><div class="ks"><b data-i="tl3">Реальний кейс</b><strong data-i="s1r">~80% без менеджера</strong><p data-i="s1k">Кондитерська. Клієнти чекали відповіді 15–30 хвилин. Тепер бот у Telegram відповідає за секунди, приймає замовлення й оплату.</p></div><div><b data-i="tl6">Що отримаєте ви</b><p data-i="s1g">Клієнти отримують відповідь одразу, а менеджери беруть складні запити.</p><a class="btn" href="#start" data-tab="1" data-tp="1" data-i="b7">Обговорити мою задачу</a></div></div></details>
+<details class="tpc" id="topic-automation" name="topic"><summary><h3 data-i="s2t">Автоматизація процесів</h3><span class="sp" data-i="s2p">Програми обмінюються даними самі. Люди більше не переносять цифри вручну.</span><span class="ls"><span data-i="s2a">CRM, каса, склад, облік</span><span data-i="s2b">Документи й таблиці</span><span data-i="s2c">Нагадування та сповіщення</span></span><span class="more"><span class="op" data-i="tl0">Натисніть, щоб побачити деталі</span><span class="cl" data-i="tl1">Згорнути</span></span></summary><div class="bd"><div><b data-i="tl2">Що робимо</b><p data-i="s2w">Знаходимо, де люди повторюють ту саму дію, і з’єднуємо програми, щоб вона виконувалася сама. Якщо AI не потрібен, так і скажемо.</p></div><div class="ks"><b data-i="tl3">Реальний кейс</b><strong data-i="s2r">2 год → 10 хв</strong><p data-i="s2k">HR-агентство. Дані кандидатів щодня переносили руками. Bitrix24 ↔ HR app через AI платформу тепер обмінюються ними самі.</p></div><div><b data-i="tl6">Що отримаєте ви</b><p data-i="s2g">Менше помилок і години часу, які команда витрачає на клієнтів.</p><a class="btn" href="#start" data-tab="1" data-tp="2" data-i="b7">Обговорити мою задачу</a></div></div></details>
+<details class="tpc" id="topic-sales" name="topic"><summary><h3 data-i="s3t">Контроль продажів і звітність</h3><span class="sp" data-i="s3p">Видно, де зупинилися угоди, що сказали клієнту і який наступний крок.</span><span class="ls"><span data-i="s3a">Розбір дзвінків і чатів</span><span data-i="s3b">Готовий звіт щоранку</span><span data-i="s3c">Показники відділу</span></span><span class="more"><span class="op" data-i="tl0">Натисніть, щоб побачити деталі</span><span class="cl" data-i="tl1">Згорнути</span></span></summary><div class="bd"><div><b data-i="tl2">Що робимо</b><p data-i="s3w">Збираємо дзвінки, чати й угоди в одну картину, оцінюємо розмови за вашими правилами й надсилаємо короткий звіт.</p></div><div class="ks"><b data-i="tl3">Реальний кейс</b><strong data-i="s3r">Дзвінок → наступний крок</strong><p data-i="s3k">Клієнт, у якого менеджери дзвонять через Viber, WhatsApp і Telegram. Бот переводить розмову в текст і підказує менеджеру, що робити далі.</p></div><div><b data-i="tl6">Що отримаєте ви</b><p data-i="s3g">Ви знаєте, що відбувається у продажах, і не стоїте в команди над душею.</p><a class="btn" href="#start" data-tab="1" data-tp="3" data-i="b7">Обговорити мою задачу</a></div></div></details>
+<details class="tpc" id="topic-team" name="topic"><summary><h3 data-i="s4t">Підбір і навчання команди</h3><span class="sp" data-i="s4p">Знаходимо потрібних людей і допомагаємо їм швидше дати результат.</span><span class="ls"><span data-i="s4a">Підбір персоналу</span><span data-i="s4b">Адаптація новачків</span><span data-i="s4c">Навчання менеджерів</span></span><span class="more"><span class="op" data-i="tl0">Натисніть, щоб побачити деталі</span><span class="cl" data-i="tl1">Згорнути</span></span></summary><div class="bd"><div><b data-i="tl2">Що робимо</b><p data-i="s4w">Описуємо, хто вам справді потрібен, шукаємо й відбираємо людей, вводимо в роботу та навчаємо продавати.</p></div><div class="ks"><b data-i="tl4">З досвіду Родіона</b><strong data-i="s4r">Відділ з нуля</strong><p data-i="s4k">Родіон сам побудував відділ з нуля й п’ять років керує людьми. Тому навчає того, що перевірив на практиці.</p></div><div><b data-i="tl6">Що отримаєте ви</b><p data-i="s4g">Команда, яка працює за зрозумілою системою, а не тримається на одній людині.</p><a class="btn" href="#start" data-tab="1" data-tp="4" data-i="b7">Обговорити мою задачу</a></div></div></details>
+<details class="tpc" id="topic-marketing" name="topic"><summary><h3 data-i="s5t">Маркетинг, таргет і SMM</h3><span class="sp" data-i="s5p">Приводимо клієнтів і показуємо, яка реклама справді принесла продажі.</span><span class="ls"><span data-i="s5a">Таргетована реклама</span><span data-i="s5b">Ведення соцмереж</span><span data-i="s5c">Аналітика реклами</span></span><span class="more"><span class="op" data-i="tl0">Натисніть, щоб побачити деталі</span><span class="cl" data-i="tl1">Згорнути</span></span></summary><div class="bd"><div><b data-i="tl2">Що робимо</b><p data-i="s5w">Налаштовуємо рекламу й соцмережі та зв’язуємо їх із CRM, щоб рахувати продажі, а не лайки.</p></div><div class="ks"><b data-i="tl5">Приклад ситуації</b><strong data-i="s5r">Реклама → продаж</strong><p data-i="s5k">Реклама йде у двох каналах, заявки є з обох. Після зв’язки з CRM видно, що купують клієнти лише з одного, і бюджет переходить туди.</p></div><div><b data-i="tl6">Що отримаєте ви</b><p data-i="s5g">Ви платите за рекламу, яка продає, і знаєте, чому саме за неї.</p><a class="btn" href="#start" data-tab="1" data-tp="5" data-i="b7">Обговорити мою задачу</a></div></div></details>
 </div>
 <div class="own1"><p data-i="tpN">Не знайшли своєї задачі? Такі ми любимо найбільше.</p><a class="btn" href="#start" data-tab="1" data-i="b7">Обговорити мою задачу</a></div></div></section>
 
@@ -533,6 +540,37 @@ uk:{
  s5a:"Таргетована реклама",
  s5b:"Ведення соцмереж",
  s5c:"Аналітика реклами",
+ tl0:"Натисніть, щоб побачити деталі",
+ tl1:"Згорнути",
+ tl2:"Що робимо",
+ tl3:"Реальний кейс",
+ tl4:"З досвіду Родіона",
+ tl5:"Приклад ситуації",
+ tl6:"Що отримаєте ви",
+ s0w:"Малюємо шлях клієнта, підбираємо або допрацьовуємо CRM, підключаємо сайт, месенджери й телефон, переносимо базу й навчаємо команду.",
+ s0r:"−90% дублів",
+ s0k:"Виробнича компанія. Заявки з різних джерел розбирали вручну. Тепер заявка доходить до менеджера до 5 хвилин замість 2–3 годин.",
+ s0g:"Жодна заявка не губиться, а ви бачите всі угоди з телефона.",
+ s1w:"Навчаємо бота на ваших цінах, умовах і частих запитаннях, підключаємо CRM, касу чи оплату й налаштовуємо передачу розмови людині.",
+ s1r:"~80% без менеджера",
+ s1k:"Кондитерська. Клієнти чекали відповіді 15–30 хвилин. Тепер бот у Telegram відповідає за секунди, приймає замовлення й оплату.",
+ s1g:"Клієнти отримують відповідь одразу, а менеджери беруть складні запити.",
+ s2w:"Знаходимо, де люди повторюють ту саму дію, і з’єднуємо програми, щоб вона виконувалася сама. Якщо AI не потрібен, так і скажемо.",
+ s2r:"2 год → 10 хв",
+ s2k:"HR-агентство. Дані кандидатів щодня переносили руками. Bitrix24 ↔ HR app через AI платформу тепер обмінюються ними самі.",
+ s2g:"Менше помилок і години часу, які команда витрачає на клієнтів.",
+ s3w:"Збираємо дзвінки, чати й угоди в одну картину, оцінюємо розмови за вашими правилами й надсилаємо короткий звіт.",
+ s3r:"Дзвінок → наступний крок",
+ s3k:"Клієнт, у якого менеджери дзвонять через Viber, WhatsApp і Telegram. Бот переводить розмову в текст і підказує менеджеру, що робити далі.",
+ s3g:"Ви знаєте, що відбувається у продажах, і не стоїте в команди над душею.",
+ s4w:"Описуємо, хто вам справді потрібен, шукаємо й відбираємо людей, вводимо в роботу та навчаємо продавати.",
+ s4r:"Відділ з нуля",
+ s4k:"Родіон сам побудував відділ з нуля й п’ять років керує людьми. Тому навчає того, що перевірив на практиці.",
+ s4g:"Команда, яка працює за зрозумілою системою, а не тримається на одній людині.",
+ s5w:"Налаштовуємо рекламу й соцмережі та зв’язуємо їх із CRM, щоб рахувати продажі, а не лайки.",
+ s5r:"Реклама → продаж",
+ s5k:"Реклама йде у двох каналах, заявки є з обох. Після зв’язки з CRM видно, що купують клієнти лише з одного, і бюджет переходить туди.",
+ s5g:"Ви платите за рекламу, яка продає, і знаєте, чому саме за неї.",
  crmP:"Впроваджуємо й налаштовуємо CRM під ключ. Працювали з величезною кількістю CRM: Bitrix24, KeyCRM, Zoho CRM, NetHunt, Uspacy та іншими. Вбудовуємося в ту, якою ви вже користуєтеся, або допомагаємо обрати нову.",
  abH:"Моя робота в тому, щоб ви захотіли більшого і змогли більше",
  ab1:"Саме тому я завжди на зв’язку. Без асистентів і очікування: пишіть мені напряму.",
@@ -684,7 +722,7 @@ ru:{
  s0a:"Воронка под ваши продажи",
  s0b:"Заявки из всех каналов",
  s0c:"База без дублей",
- s1t:"Чат-боты и AI-агенты",
+ s1t:"Чат-боты и AI‑агенты",
  s1p:"Отвечают, консультируют, принимают заказы и записывают клиентов, даже когда все спят.",
  s1a:"Продажи и поддержка",
  s1b:"Telegram и WhatsApp",
@@ -709,6 +747,37 @@ ru:{
  s5a:"Таргетированная реклама",
  s5b:"Ведение соцсетей",
  s5c:"Аналитика рекламы",
+ tl0:"Нажмите, чтобы увидеть детали",
+ tl1:"Свернуть",
+ tl2:"Что делаем",
+ tl3:"Реальный кейс",
+ tl4:"Из опыта Родиона",
+ tl5:"Пример ситуации",
+ tl6:"Что получите вы",
+ s0w:"Рисуем путь клиента, подбираем или дорабатываем CRM, подключаем сайт, мессенджеры и телефон, переносим базу и обучаем команду.",
+ s0r:"−90% дублей",
+ s0k:"Производственная компания. Заявки из разных источников разбирали вручную. Теперь заявка доходит до менеджера до 5 минут вместо 2–3 часов.",
+ s0g:"Ни одна заявка не теряется, а вы видите все сделки с телефона.",
+ s1w:"Обучаем бота на ваших ценах, условиях и частых вопросах, подключаем CRM, кассу или оплату и настраиваем передачу разговора человеку.",
+ s1r:"~80% без менеджера",
+ s1k:"Кондитерская. Клиенты ждали ответа 15–30 минут. Теперь бот в Telegram отвечает за секунды, принимает заказ и оплату.",
+ s1g:"Клиенты получают ответ сразу, а менеджеры берут сложные запросы.",
+ s2w:"Находим, где люди повторяют одно и то же действие, и соединяем программы, чтобы оно выполнялось само. Если AI не нужен, так и скажем.",
+ s2r:"2 ч → 10 мин",
+ s2k:"HR-агентство. Данные кандидатов каждый день переносили руками. Bitrix24 ↔ HR app через AI платформу теперь обмениваются ими сами.",
+ s2g:"Меньше ошибок и часы времени, которые команда тратит на клиентов.",
+ s3w:"Собираем звонки, чаты и сделки в одну картину, оцениваем разговоры по вашим правилам и присылаем короткий отчёт.",
+ s3r:"Звонок → следующий шаг",
+ s3k:"Клиент, у которого менеджеры звонят через Viber, WhatsApp и Telegram. Бот переводит разговор в текст и подсказывает менеджеру, что делать дальше.",
+ s3g:"Вы знаете, что происходит в продажах, и не стоите у команды над душой.",
+ s4w:"Описываем, кто вам действительно нужен, ищем и отбираем людей, вводим в работу и обучаем продавать.",
+ s4r:"Отдел с нуля",
+ s4k:"Родион сам построил отдел с нуля и пять лет руководит людьми. Поэтому учит тому, что проверил на практике.",
+ s4g:"Команда, которая работает по понятной системе, а не держится на одном человеке.",
+ s5w:"Настраиваем рекламу и соцсети и связываем их с CRM, чтобы считать продажи, а не лайки.",
+ s5r:"Реклама → продажа",
+ s5k:"Реклама идёт в двух каналах, заявки есть из обоих. После связки с CRM видно, что покупают клиенты только из одного, и бюджет переходит туда.",
+ s5g:"Вы платите за рекламу, которая продаёт, и знаете, почему именно за неё.",
  crmP:"Внедряем и настраиваем CRM под ключ. Работали с огромным количеством CRM: Bitrix24, KeyCRM, Zoho CRM, NetHunt, Uspacy и другими. Встраиваемся в ту, которой вы уже пользуетесь, или помогаем выбрать новую.",
  abH:"Моя работа в том, чтобы вы захотели большего и смогли больше",
  ab1:"Именно поэтому я всегда на связи. Без ассистентов и ожидания: пишите мне напрямую.",
@@ -885,6 +954,37 @@ en:{
  s5a:"Targeted advertising",
  s5b:"Social media management",
  s5c:"Ad analytics",
+ tl0:"Tap to see the details",
+ tl1:"Close",
+ tl2:"What we do",
+ tl3:"Real case",
+ tl4:"From Rodion’s experience",
+ tl5:"Example situation",
+ tl6:"What you get",
+ s0w:"We map the client’s path, choose or improve your CRM, connect the website, messengers and phone, move the database and train the team.",
+ s0r:"−90% duplicates",
+ s0k:"A manufacturer. Leads from different sources were sorted by hand. Now a lead reaches a manager in under 5 minutes instead of 2–3 hours.",
+ s0g:"No lead gets lost, and you see every deal from your phone.",
+ s1w:"We teach the bot your prices, terms and common questions, connect CRM, checkout or payment and set up handover to a person.",
+ s1r:"~80% without a manager",
+ s1k:"A pastry shop. Clients waited 15–30 minutes for a reply. Now a Telegram bot answers in seconds and takes the order and payment.",
+ s1g:"Clients get an answer at once, and managers handle the complex requests.",
+ s2w:"We find where people repeat the same action and connect programs so it happens by itself. If you don’t need AI, we’ll say so.",
+ s2r:"2 h → 10 min",
+ s2k:"An HR agency. Candidate data was copied by hand every day. Bitrix24 ↔ HR app now exchange it through an AI platform.",
+ s2g:"Fewer errors and hours your team can spend on clients.",
+ s3w:"We bring calls, chats and deals into one picture, assess conversations by your rules and send a short report.",
+ s3r:"Call → next step",
+ s3k:"A client whose managers call through Viber, WhatsApp and Telegram. The bot turns the call into text and suggests what to do next.",
+ s3g:"You know what is going on in sales without standing over the team.",
+ s4w:"We define who you really need, find and select people, bring them on board and teach them to sell.",
+ s4r:"A team from scratch",
+ s4k:"Rodion built a department from scratch and has led people for five years. He teaches what he has tested in practice.",
+ s4g:"A team that works by a clear system and doesn’t depend on one person.",
+ s5w:"We set up ads and social media and link them to your CRM, so you count sales, not likes.",
+ s5r:"Ad → sale",
+ s5k:"Ads run in two channels and both bring leads. Once linked to the CRM, it turns out only one brings buyers, so the budget moves there.",
+ s5g:"You pay for ads that sell and know exactly why.",
  crmP:"We implement and set up CRM systems end to end. We’ve worked with a long list of CRMs: Bitrix24, amoCRM, KeyCRM, Zoho CRM, NetHunt, Uspacy and more. We build into the one you already use, or help you pick a new one.",
  abH:"My job is to make you want more, and make you able to do more",
  ab1:"That’s why I’m always within reach. No assistants, no waiting: message me directly.",
@@ -1061,6 +1161,37 @@ fr:{
  s5a:"Publicité ciblée",
  s5b:"Gestion des réseaux sociaux",
  s5c:"Analyse des campagnes",
+ tl0:"Touchez pour voir les détails",
+ tl1:"Fermer",
+ tl2:"Ce que nous faisons",
+ tl3:"Cas réel",
+ tl4:"L’expérience de Rodion",
+ tl5:"Exemple de situation",
+ tl6:"Ce que vous obtenez",
+ s0w:"Nous traçons le parcours client, choisissons ou améliorons le CRM, connectons site, messageries et téléphone, transférons la base et formons l’équipe.",
+ s0r:"−90 % de doublons",
+ s0k:"Une entreprise de production. Les demandes étaient triées à la main. Elles arrivent désormais au commercial en moins de 5 minutes au lieu de 2–3 heures.",
+ s0g:"Aucune demande perdue, et toutes les ventes visibles depuis votre téléphone.",
+ s1w:"Nous apprenons au bot vos prix, conditions et questions fréquentes, connectons CRM, caisse ou paiement et organisons le relais vers une personne.",
+ s1r:"~80 % sans responsable",
+ s1k:"Une pâtisserie. Les clients attendaient 15–30 minutes. Le bot Telegram répond en quelques secondes, prend la commande et le paiement.",
+ s1g:"Vos clients ont une réponse immédiate, l’équipe traite les demandes complexes.",
+ s2w:"Nous repérons les gestes répétés et relions vos logiciels pour qu’ils se fassent seuls. Si l’IA est inutile, nous vous le dirons.",
+ s2r:"2 h → 10 min",
+ s2k:"Une agence RH. Les données des candidats étaient recopiées chaque jour. Bitrix24 ↔ HR app les échangent désormais via une plateforme IA.",
+ s2g:"Moins d’erreurs et des heures rendues à vos clients.",
+ s3w:"Nous réunissons appels, chats et ventes, évaluons les échanges selon vos règles et envoyons un court rapport.",
+ s3r:"Appel → étape suivante",
+ s3k:"Un client dont les commerciaux appellent via Viber, WhatsApp et Telegram. Le bot transcrit l’appel et suggère la suite.",
+ s3g:"Vous savez ce qui se passe dans les ventes sans surveiller chacun.",
+ s4w:"Nous définissons le bon profil, cherchons et sélectionnons, puis intégrons et formons à la vente.",
+ s4r:"Un service créé de zéro",
+ s4k:"Rodion a créé un service de zéro et dirige des équipes depuis cinq ans. Il enseigne ce qu’il a vérifié en pratique.",
+ s4g:"Une équipe qui suit un système clair et ne repose pas sur une seule personne.",
+ s5w:"Nous réglons publicité et réseaux sociaux et les relions au CRM pour compter les ventes, pas les likes.",
+ s5r:"Publicité → vente",
+ s5k:"Deux canaux publicitaires apportent des demandes. Reliés au CRM, on voit qu’un seul amène des acheteurs, et le budget s’y déplace.",
+ s5g:"Vous payez la publicité qui vend et savez pourquoi.",
  crmP:"Nous mettons en place et paramétrons votre CRM, clés en main. Nous avons travaillé avec de très nombreux CRM : Bitrix24, amoCRM, KeyCRM, Zoho CRM, NetHunt, Uspacy et d’autres. Nous nous intégrons au vôtre ou vous aidons à en choisir un nouveau.",
  abH:"Mon travail : vous donner envie de plus, et les moyens d’y arriver",
  ab1:"C’est pour cela que je reste toujours joignable. Sans assistant, sans attente : écrivez-moi directement.",
@@ -1237,6 +1368,37 @@ de:{
  s5a:"Gezielte Werbung",
  s5b:"Betreuung der Kanäle",
  s5c:"Werbeanalyse",
+ tl0:"Tippen, um Details zu sehen",
+ tl1:"Schließen",
+ tl2:"Was wir tun",
+ tl3:"Echter Fall",
+ tl4:"Aus Rodions Erfahrung",
+ tl5:"Beispielsituation",
+ tl6:"Was Sie bekommen",
+ s0w:"Wir zeichnen den Kundenweg, wählen oder verbessern das CRM, verbinden Website, Messenger und Telefon, übertragen die Daten und schulen das Team.",
+ s0r:"−90 % Dubletten",
+ s0k:"Ein Produktionsbetrieb. Anfragen wurden von Hand sortiert. Heute sind sie in unter 5 Minuten statt nach 2–3 Stunden beim Vertrieb.",
+ s0g:"Keine Anfrage geht verloren, und Sie sehen alle Aufträge am Handy.",
+ s1w:"Wir bringen dem Bot Ihre Preise, Bedingungen und häufigen Fragen bei, verbinden CRM, Kasse oder Zahlung und regeln die Übergabe an Menschen.",
+ s1r:"~80 % ohne Mitarbeiter",
+ s1k:"Eine Konditorei. Kunden warteten 15–30 Minuten. Heute antwortet der Telegram-Bot in Sekunden und nimmt Bestellung und Zahlung an.",
+ s1g:"Kunden bekommen sofort Antwort, Ihr Team übernimmt die schwierigen Fälle.",
+ s2w:"Wir finden wiederkehrende Handgriffe und verbinden Programme, damit sie von selbst laufen. Brauchen Sie keine KI, sagen wir das.",
+ s2r:"2 Std. → 10 Min.",
+ s2k:"Eine HR-Agentur. Bewerberdaten wurden täglich von Hand übertragen. Bitrix24 ↔ HR app tauschen sie nun über eine KI-Plattform aus.",
+ s2g:"Weniger Fehler und Stunden, die Ihr Team für Kunden nutzt.",
+ s3w:"Wir führen Anrufe, Chats und Aufträge zusammen, bewerten Gespräche nach Ihren Regeln und senden einen kurzen Bericht.",
+ s3r:"Anruf → nächster Schritt",
+ s3k:"Ein Kunde, dessen Team über Viber, WhatsApp und Telegram telefoniert. Der Bot macht Text daraus und schlägt den nächsten Schritt vor.",
+ s3g:"Sie wissen, was im Vertrieb passiert, ohne jemandem über die Schulter zu schauen.",
+ s4w:"Wir klären, wen Sie wirklich brauchen, suchen und wählen aus, arbeiten ein und schulen im Verkauf.",
+ s4r:"Abteilung von null",
+ s4k:"Rodion hat selbst eine Abteilung von null aufgebaut und führt seit fünf Jahren Menschen. Er lehrt, was er erprobt hat.",
+ s4g:"Ein Team mit klarem System, das nicht an einer Person hängt.",
+ s5w:"Wir richten Werbung und Social Media ein und verbinden sie mit dem CRM, damit Verkäufe zählen und nicht Likes.",
+ s5r:"Werbung → Verkauf",
+ s5k:"Zwei Kanäle bringen Anfragen. Mit dem CRM verbunden zeigt sich, dass nur einer Käufer bringt, und das Budget wandert dorthin.",
+ s5g:"Sie bezahlen Werbung, die verkauft, und wissen warum.",
  crmP:"Wir übernehmen die CRM-Einführung und Einrichtung komplett. Wir haben mit sehr vielen CRM-Systemen gearbeitet: Bitrix24, amoCRM, KeyCRM, Zoho CRM, NetHunt, Uspacy und weiteren. Wir binden uns in Ihr System ein oder helfen bei der Wahl eines neuen.",
  abH:"Meine Aufgabe: dass Sie mehr wollen und mehr können",
  ab1:"Genau deshalb bin ich immer erreichbar. Keine Assistenten, kein Warten: Schreiben Sie mir direkt.",
@@ -1413,6 +1575,37 @@ pl:{
  s5a:"Reklama targetowana",
  s5b:"Prowadzenie profili",
  s5c:"Analityka reklam",
+ tl0:"Kliknij, aby zobaczyć szczegóły",
+ tl1:"Zwiń",
+ tl2:"Co robimy",
+ tl3:"Prawdziwy przypadek",
+ tl4:"Z doświadczenia Rodiona",
+ tl5:"Przykładowa sytuacja",
+ tl6:"Co zyskujesz",
+ s0w:"Rysujemy drogę klienta, dobieramy lub poprawiamy CRM, podłączamy stronę, komunikatory i telefon, przenosimy bazę i szkolimy zespół.",
+ s0r:"−90% duplikatów",
+ s0k:"Firma produkcyjna. Zapytania z różnych źródeł sortowano ręcznie. Teraz trafiają do handlowca do 5 minut zamiast po 2–3 godzinach.",
+ s0g:"Żadne zapytanie nie ginie, a całą sprzedaż widzisz w telefonie.",
+ s1w:"Uczymy bota Twoich cen, warunków i częstych pytań, podłączamy CRM, kasę lub płatności i ustawiamy przekazanie rozmowy człowiekowi.",
+ s1r:"~80% bez handlowca",
+ s1k:"Cukiernia. Klienci czekali na odpowiedź 15–30 minut. Teraz bot na Telegramie odpowiada w kilka sekund, przyjmuje zamówienie i płatność.",
+ s1g:"Klienci mają odpowiedź od razu, a zespół zajmuje się trudnymi sprawami.",
+ s2w:"Znajdujemy powtarzane czynności i łączymy programy, żeby działy się same. Jeśli AI nie jest potrzebne, powiemy to.",
+ s2r:"2 h → 10 min",
+ s2k:"Agencja HR. Dane kandydatów codziennie przenoszono ręcznie. Teraz Bitrix24 ↔ HR app wymieniają je przez platformę AI.",
+ s2g:"Mniej błędów i godziny, które zespół poświęca klientom.",
+ s3w:"Zbieramy rozmowy, czaty i sprzedaż w jeden obraz, oceniamy rozmowy według Twoich zasad i wysyłamy krótki raport.",
+ s3r:"Rozmowa → następny krok",
+ s3k:"Klient, którego handlowcy dzwonią przez Viber, WhatsApp i Telegram. Bot zamienia rozmowę w tekst i podpowiada, co dalej.",
+ s3g:"Wiesz, co dzieje się w sprzedaży, bez stania nad zespołem.",
+ s4w:"Ustalamy, kogo naprawdę potrzebujesz, szukamy i wybieramy ludzi, wdrażamy ich i uczymy sprzedawać.",
+ s4r:"Dział od zera",
+ s4k:"Rodion sam zbudował dział od zera i od pięciu lat kieruje ludźmi. Uczy tego, co sprawdził w praktyce.",
+ s4g:"Zespół, który działa według jasnego systemu, a nie opiera się na jednej osobie.",
+ s5w:"Ustawiamy reklamy i social media i łączymy je z CRM, żeby liczyć sprzedaż, a nie polubienia.",
+ s5r:"Reklama → sprzedaż",
+ s5k:"Reklamy działają w dwóch kanałach i oba dają zapytania. Po połączeniu z CRM widać, że kupują klienci tylko z jednego, i tam trafia budżet.",
+ s5g:"Płacisz za reklamę, która sprzedaje, i wiesz dlaczego.",
  crmP:"Wdrażamy i konfigurujemy CRM pod klucz. Pracowaliśmy z ogromną liczbą systemów CRM: Bitrix24, amoCRM, KeyCRM, Zoho CRM, NetHunt, Uspacy i innymi. Wpinamy się w ten, którego już używasz, albo pomagamy wybrać nowy.",
  abH:"Moja praca polega na tym, żebyś chciał więcej i mógł więcej",
  ab1:"Właśnie dlatego zawsze jestem w kontakcie. Bez asystentów i czekania: napisz do mnie bezpośrednio.",
@@ -1589,6 +1782,37 @@ es:{
  s5a:"Publicidad segmentada",
  s5b:"Gestión de redes sociales",
  s5c:"Analítica de anuncios",
+ tl0:"Pulsa para ver los detalles",
+ tl1:"Cerrar",
+ tl2:"Qué hacemos",
+ tl3:"Caso real",
+ tl4:"De la experiencia de Rodion",
+ tl5:"Situación de ejemplo",
+ tl6:"Qué consigues",
+ s0w:"Dibujamos el recorrido del cliente, elegimos o mejoramos el CRM, conectamos web, mensajería y teléfono, pasamos la base y formamos al equipo.",
+ s0r:"−90 % de duplicados",
+ s0k:"Una empresa de producción. Las solicitudes se repartían a mano. Ahora llegan al comercial en menos de 5 minutos, no en 2–3 horas.",
+ s0g:"No se pierde ninguna solicitud y ves todas las ventas desde el móvil.",
+ s1w:"Enseñamos al bot tus precios, condiciones y preguntas frecuentes, conectamos CRM, caja o pago y preparamos el paso a una persona.",
+ s1r:"~80 % sin un gestor",
+ s1k:"Una pastelería. Los clientes esperaban 15–30 minutos. Ahora el bot de Telegram responde en segundos y toma el pedido y el pago.",
+ s1g:"Tus clientes reciben respuesta al momento y el equipo atiende lo complejo.",
+ s2w:"Buscamos las acciones que se repiten y conectamos los programas para que se hagan solas. Si no necesitas IA, te lo diremos.",
+ s2r:"2 h → 10 min",
+ s2k:"Una agencia de RR. HH. Los datos de candidatos se copiaban a mano cada día. Bitrix24 ↔ HR app ahora los intercambian mediante una plataforma de IA.",
+ s2g:"Menos errores y horas que tu equipo dedica a los clientes.",
+ s3w:"Reunimos llamadas, chats y ventas, valoramos las conversaciones según tus reglas y enviamos un informe breve.",
+ s3r:"Llamada → siguiente paso",
+ s3k:"Un cliente cuyos comerciales llaman por Viber, WhatsApp y Telegram. El bot pasa la llamada a texto y sugiere qué hacer después.",
+ s3g:"Sabes qué pasa en ventas sin estar encima del equipo.",
+ s4w:"Definimos a quién necesitas de verdad, buscamos y elegimos, incorporamos y enseñamos a vender.",
+ s4r:"Un equipo desde cero",
+ s4k:"Rodion creó un departamento desde cero y lleva cinco años dirigiendo personas. Enseña lo que ha probado en la práctica.",
+ s4g:"Un equipo con un sistema claro que no depende de una sola persona.",
+ s5w:"Preparamos anuncios y redes y los conectamos con el CRM para contar ventas, no “me gusta”.",
+ s5r:"Anuncio → venta",
+ s5k:"Hay anuncios en dos canales y ambos traen solicitudes. Al conectar el CRM se ve que solo compran los de uno, y el presupuesto pasa allí.",
+ s5g:"Pagas la publicidad que vende y sabes por qué.",
  crmP:"Implementamos y configuramos tu CRM, llave en mano. Hemos trabajado con muchísimos CRM: Bitrix24, amoCRM, KeyCRM, Zoho CRM, NetHunt, Uspacy y otros. Nos integramos en el que ya usas o te ayudamos a elegir uno nuevo.",
  abH:"Mi trabajo es que quieras más y que puedas más",
  ab1:"Por eso siempre estoy disponible. Sin asistentes ni esperas: escríbeme directamente.",
@@ -1805,7 +2029,10 @@ $('#save').addEventListener('click',()=>{const c=$('#comment'),old=c.value.split
 function setTab(n){tab=n;[0,1].forEach(i=>$('#t'+i).setAttribute('aria-selected',i==n));$('#tip').textContent=n?t.tp2:t.tp1;$('#cmL').hidden=!n;$('#send').textContent=n?t.s2:t.s1}
 $('#t0').onclick=()=>setTab(0);$('#t1').onclick=()=>setTab(1);
 $$('a[data-tab]').forEach(a=>a.addEventListener('click',()=>setTab(+a.dataset.tab)));
-$$('a[data-tp]').forEach(a=>a.addEventListener('click',()=>{const c=$('#comment'),all=Object.values(T).flatMap(x=>[0,1,2,3,4,5].map(i=>x['s'+i+'t']));if(!c.value.trim()||all.includes(c.value.trim()))c.value=t['s'+a.dataset.tp+'t']}));$$('.dd>div a').forEach(a=>a.addEventListener('click',()=>{const d=a.parentNode;a.blur();d.style.display='none';setTimeout(()=>d.style.display='',700)}));
+$$('a[data-tp]').forEach(a=>a.addEventListener('click',()=>{const c=$('#comment'),all=Object.values(T).flatMap(x=>[0,1,2,3,4,5].map(i=>x['s'+i+'t']));if(!c.value.trim()||all.includes(c.value.trim()))c.value=t['s'+a.dataset.tp+'t']}));
+$$('.dd>div a').forEach(a=>a.addEventListener('click',()=>{const d=a.parentNode;a.blur();d.style.display='none';setTimeout(()=>d.style.display='',700)}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey)return;const x=a.dataset.tp&&innerWidth<900?$('#lead'):document.getElementById(a.getAttribute('href').slice(1));if(!x)return;e.preventDefault();if(x.matches('.tpc'))x.open=true;requestAnimationFrame(()=>x.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}))});
+$$('.tpc').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;$$('.tpc[open]').forEach(x=>{if(x!=d)x.open=false});requestAnimationFrame(()=>{const y=d.getBoundingClientRect().top;if(y<70||y>innerHeight*.55)d.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})})}));
 async function post(form,data,ok,url=WEBHOOK){
  const m=form.querySelector('.msg'),b=form.querySelector('.send'),old=b.textContent;m.textContent='';b.disabled=true;b.textContent=t.sending;
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);
