@@ -4,8 +4,6 @@ const fs = require('fs'), path = require('path'), http = require('http'), crypto
 const { chromium } = require('playwright');
 const { policy } = require('../src/privacy.js');
 const patchForm = require('./patch-form.js');
-const SEO = require('../src/seo.js'), PAGES = require('../src/pages.js');
-const renderPage = require('./solution-page.js');
 
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'public');
 const LANGS = ['uk', 'en', 'ru', 'pl', 'de', 'fr', 'es'];
@@ -27,7 +25,6 @@ const SITE = '__SITE_URL__'; // адрес подставляет tools/set-url.
 const home = l => (l === 'uk' ? '/' : `/${l}/`);
 const policyUrl = l => home(POLICY_LANGS.includes(l) ? l : 'en') + 'privacy/';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const consent = l => `<p class="agree">${esc(CONSENT[l]).replace(/\{(.+)\}/, `<a href="${policyUrl(l)}" target="_blank" rel="noopener">$1</a>`)}</p>`;
 
 function swap(html, from, to) {
   const hit = typeof from === 'string' ? html.includes(from) : from.test(html);
@@ -48,7 +45,7 @@ function asset(name, data) {
 }
 
 if (process.argv[2]) fs.copyFileSync(process.argv[2], path.join(SRC, 'site.html'));
-for (const d of ['assets', 'privacy', 'solutions', ...LANGS]) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+for (const d of ['assets', 'privacy', ...LANGS]) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 
 let src = fs.readFileSync(path.join(SRC, 'site.html'), 'utf8');
 const dictAt = src.indexOf('const T = {'), dictEnd = src.indexOf('</script>', dictAt);
@@ -56,11 +53,6 @@ const T = new Function(src.slice(dictAt, dictEnd) + ';return T')();
 for (const l of LANGS) {
   if (!T[l]) throw new Error('Нет перевода: ' + l);
   delete T[l].cons;
-  const { title, desc, tail, tick, crm } = SEO[l], t = T[l];
-  t.title = title; t.desc = desc;
-  t.sub = swap(t.sub, /[^.]+\.$/, () => ' ' + tail);
-  t.tick = [...tick, ...t.tick.slice(2)];
-  t.crmP = `${crm} ${t.crmP}`;
 }
 src = src.slice(0, dictAt) + '/*DICT*/\n' + src.slice(dictEnd);
 
@@ -90,10 +82,7 @@ src = swap(src, /function pick\(\)\{[\s\S]*?\n(?=const lab=)/, 'const pick=()=>d
 src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{const l=e.target.value;document.cookie='nf_lang='+l+';path=/;max-age=31536000;samesite=lax';location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};\n`);
 
 src = src.replace(/<p class="cons"[^>]*>[^<]*<\/p>/g, '');
-src = swap(src, '</style>', '.agree{margin:12px 0 0;font-size:13px;line-height:1.4;color:#1d1440}.agree a{color:inherit;text-underline-offset:3px}\n' + `.sols{margin-top:clamp(36px,4vw,60px)}.sols ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sols a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:99px;background:var(--pal2);color:var(--ink);text-decoration:none;font-weight:500;line-height:1.2}.sols a:hover{background:var(--peach)}
-.solf{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:clamp(28px,3.4vw,50px);font-size:15px;color:var(--mut)}.solf a{display:inline-block;padding:6px 0;text-decoration:none}.solf a:hover{color:#fff}.solf+.fin{margin-top:14px}
-</style>`);
-const siteCss = /<style>([\s\S]*?)<\/style>/.exec(src)[1];
+src = swap(src, '</style>', '.agree{margin:12px 0 0;font-size:13px;line-height:1.4;color:#1d1440}.agree a{color:inherit;text-underline-offset:3px}\n</style>');
 
 const alternates = (list, url) => list.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${url(l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${url('en')}">`;
 const ICONS = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
@@ -130,15 +119,10 @@ ${alternates(LANGS, home)}
   h = h.replace(/<form[^>]*>[\s\S]*?<\/form>/g, form => {
     if (!form.includes('class="btn send"')) return form;
     forms++;
-    return swap(form, /<button class="btn send"[^>]*>[^<]*<\/button>/, b => `${b}${consent(l)}`);
+    return swap(form, /<button class="btn send"[^>]*>[^<]*<\/button>/, b => `${b}<p class="agree">${esc(CONSENT[l]).replace(/\{(.+)\}/, `<a href="${policyUrl(l)}" target="_blank" rel="noopener">$1</a>`)}</p>`);
   });
   if (forms !== 3) throw new Error('Ожидались 3 формы с контактом, найдено ' + forms);
   h = swap(h, /(<div class="fin">[\s\S]*?)<\/div>/, (_, a) => `${a}${link}</div>`);
-  if (l === 'uk') { // страницы услуг пока только на украинском
-    const list = PAGES.map(p => `<li><a href="/solutions/${p.slug}/">${esc(p.short)}</a></li>`).join('');
-    h = swap(h, /(\n <a class="btn go"[^>]*data-i="b5")/, (_, a) => `\n <div class="sols"><h3>Рішення для вашої задачі</h3><ul>${list}</ul></div>${a}`);
-    h = swap(h, '<div class="fin">', `<ul class="solf">${list}</ul><div class="fin">`);
-  }
   for (const [id, html] of Object.entries(lists)) h = swap(h, new RegExp(`(<\\w+[^>]*id="${id}"[^>]*>)(?=</)`), (_, a) => a + html);
   return h;
 }
@@ -180,17 +164,11 @@ const links = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" hr
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map(l => `  <url>\n    <loc>${SITE}${home(l)}</loc>\n${links}\n  </url>`).join('\n')}
-${PAGES.map(p => `/solutions/${p.slug}/`).map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>`).join('\n')}
 </urlset>
 `);
 
 (async () => {
   for (const l of LANGS) write(home(l) + 'index.html', page(l));
-  const css = asset('site.css', siteCss + renderPage.css), analyticsJs = /<script defer src="([^"]+)"/.exec(src)[1];
-  const solutions = og => PAGES.forEach(p => write(`/solutions/${p.slug}/index.html`, renderPage({
-    p, all: PAGES, t: T.uk, src, css, analyticsJs, og, esc, SITE, ICONS, theme: vars.sea, font: fonts.cyrillic,
-    consent: consent('uk'), policy: `<a href="${policyUrl('uk')}">${POLICY_NAME.uk}</a>`,
-  })));
   const TYPES = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
   const server = http.createServer((q, r) => {
     let f = path.join(OUT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -232,9 +210,7 @@ ${PAGES.map(p => `/solutions/${p.slug}/`).map(u => `  <url>\n    <loc>${SITE}${u
 <div style="font-size:62px;font-weight:600;letter-spacing:-.045em;line-height:1.04">${esc(t.h1a)}</div>
 <div><span style="display:inline-block;background:${vars.peach};border-radius:99px;padding:16px 30px;font-size:27px;font-weight:600">${esc(t.cta)}</span></div></div>
 <img src="${images[1]}" style="width:500px;height:630px;object-fit:cover"></div>`, { type: 'jpeg', quality: 84 });
-      const og = asset(`og-${l}.jpg`, jpg);
-      write(home(l) + 'index.html', page(l, lists[l], og));
-      if (l === 'uk') solutions(og);
+      write(home(l) + 'index.html', page(l, lists[l], asset(`og-${l}.jpg`, jpg)));
     }
   } finally { await browser.close(); server.close(); }
   console.log('Готово: public/');

@@ -77,22 +77,4 @@
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
-  <url>
-    <loc>__SITE_URL__/solutions/vprovadzhennia-crm/</loc>
-  </url>
-  <url>
-    <loc>__SITE_URL__/solutions/chat-boty-ai/</loc>
-  </url>
-  <url>
-    <loc>__SITE_URL__/solutions/rekrutynhovi-ahentstva/</loc>
-  </url>
-  <url>
-    <loc>__SITE_URL__/solutions/avtoshkoly/</loc>
-  </url>
-  <url>
-    <loc>__SITE_URL__/solutions/vyrobnytstvo/</loc>
-  </url>
-  <url>
-    <loc>__SITE_URL__/solutions/kondyterski/</loc>
-  </url>
 </urlset>
