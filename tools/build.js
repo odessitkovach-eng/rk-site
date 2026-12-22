@@ -82,7 +82,7 @@ src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{c
 
 // без галочки форма не отправляется
 src = swap(src, 'async function post(form,data,ok,url=WEBHOOK){', "async function post(form,data,ok,url=WEBHOOK){\n if(!form.agree.checked){form.querySelector('.msg').textContent=t.agree;form.agree.focus();return}");
-src = swap(src, '</style>', `.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.4;color:var(--ink);cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}.agree a{color:inherit;text-underline-offset:3px}
+src = swap(src, '</style>', `.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.4;color:#1d1440;cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}.agree a{color:#1d1440;text-underline-offset:3px}
 </style>`);
 
 const alternates = (list, url) => list.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${url(l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${url('uk')}">`;
