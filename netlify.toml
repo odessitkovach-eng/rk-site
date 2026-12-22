@@ -1,2 +1,84 @@
 [build]
-  publish = "."
+  command = "node tools/set-url.js"
+  publish = "public"
+
+# Короткие ссылки с метками для соцсетей
+[[redirects]]
+  from = "/tg"
+  to = "/?utm_source=telegram&utm_medium=social&utm_campaign=profile"
+  status = 302
+
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_medium=social&utm_campaign=profile"
+  status = 302
+
+[[redirects]]
+  from = "/fb"
+  to = "/?utm_source=facebook&utm_medium=social&utm_campaign=profile"
+  status = 302
+
+[[redirects]]
+  from = "/in"
+  to = "/?utm_source=linkedin&utm_medium=social&utm_campaign=profile"
+  status = 302
+
+[[redirects]]
+  from = "/r"
+  to = "/?utm_source=recommendation&utm_medium=referral&utm_campaign=friends"
+  status = 302
+
+# Главная на языке браузера. Выбор в меню сайта (cookie nf_lang) важнее
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 302
+  force = true
+  conditions = {Language = ["en"]}
+
+[[redirects]]
+  from = "/"
+  to = "/ru/"
+  status = 302
+  force = true
+  conditions = {Language = ["ru"]}
+
+[[redirects]]
+  from = "/"
+  to = "/pl/"
+  status = 302
+  force = true
+  conditions = {Language = ["pl"]}
+
+[[redirects]]
+  from = "/"
+  to = "/de/"
+  status = 302
+  force = true
+  conditions = {Language = ["de"]}
+
+[[redirects]]
+  from = "/"
+  to = "/fr/"
+  status = 302
+  force = true
+  conditions = {Language = ["fr"]}
+
+[[redirects]]
+  from = "/"
+  to = "/es/"
+  status = 302
+  force = true
+  conditions = {Language = ["es"]}
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
