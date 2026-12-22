@@ -1,0 +1,56 @@
+// ЧЕРНОВИК политики конфиденциальности. Перед публикацией заполнить места в <mark> и показать юристу.
+const CONTACTS = '<a href="https://t.me/kovach_rodion">@kovach_rodion</a>, <a href="tel:+380985026893">+380 98 502 68 93</a>';
+
+const P = {
+  uk: {
+    title: 'Політика конфіденційності',
+    draft: '<b>Чернетка.</b> Текст ще має перевірити юрист, а виділені місця потрібно заповнити.',
+    parts: [
+      ['Хто відповідає за дані', `<p>Володілець персональних даних: <mark>[повна назва або ПІБ, форма (ФОП/ТОВ), код, адреса]</mark>, далі «Kovach Corporation» або «ми». Зв’язок: ${CONTACTS}, <mark>[ел. пошта для запитів про дані]</mark>.</p>`],
+      ['Які дані ми отримуємо', `<ul><li><b>Форми заявки:</b> номер телефону або Telegram, ім’я та опис запиту, якщо ви їх вкажете.</li><li><b>Форма відгуку:</b> назва компанії, сфера, ім’я, посада, текст відгуку та контакт.</li><li><b>Разом із формою:</b> адреса сторінки, мова, сайт, з якого ви прийшли, і рекламні мітки (UTM) з посилання.</li><li><b>Технічні дані:</b> IP-адреса, тип браузера й час запиту, які автоматично бачать хостинг сайту та наш сервер: він приймає форми й віддає сторінці курс валют і відгуки.</li></ul>`],
+      ['Навіщо і на якій підставі', `<ul><li>Щоб відповісти на заявку, провести аудит або розрахувати ціну: це дії на ваш запит до укладення договору (ст. 6(1)(b) GDPR) та ваша згода.</li><li>Щоб опублікувати відгук: ваша згода. Публікуємо лише після перевірки. Контакт з форми відгуку не публікуємо.</li><li>Щоб сайт працював і був захищений: наш законний інтерес (ст. 6(1)(f) GDPR).</li></ul><p>Ми не продаємо ваші дані й не ухвалюємо щодо вас повністю автоматизованих рішень.</p>`],
+      ['Хто ще має доступ до даних', `<ul><li><b>Netlify</b> (США): хостинг сайту.</li><li><b>Наш сервер автоматизації n8n</b>, <mark>[хостинг-провайдер і країна]</mark>: приймає форми та зберігає відгуки.</li><li><b>Telegram</b>: туди надходять повідомлення про заявки та відгуки.</li></ul><p>Частина цих сервісів працює за межами України та ЄС. <mark>[підстава для передавання даних, наприклад стандартні договірні умови]</mark></p>`],
+      ['Скільки зберігаємо', `<p>Заявки: <mark>[наприклад, 12 місяців після останнього контакту]</mark>, якщо ми не почали співпрацю. Відгуки: доки вони опубліковані або доки ви не попросите їх прибрати.</p>`],
+      ['Cookies і пам’ять браузера', `<p>Cookie <code>nf_lang</code> запам’ятовує обрану мову на 1 рік. У пам’яті браузера зберігається останній курс валют для калькулятора. Це потрібно для роботи сайту.</p>`],
+      ['Ваші права', `<p>Ви можете дізнатися, які дані про вас ми маємо, отримати копію, виправити або видалити їх, обмежити обробку, заперечити проти неї чи відкликати згоду. Напишіть нам за контактами вище, ми відповімо протягом 30 днів. Відкликання згоди не впливає на те, що було зроблено раніше.</p><p>Скаргу можна подати до Уповноваженого Верховної Ради України з прав людини, а якщо ви в ЄС, то до органу із захисту даних своєї країни.</p>`],
+      ['Зміни', `<p>Якщо ми змінимо цю політику, то оновимо її на цій сторінці. Дата редакції: <mark>[дата публікації]</mark>.</p>`],
+    ],
+    analytics: `<p>Лише з вашої згоди ми вмикаємо <b>Google Analytics 4</b> і <b>Microsoft Clarity</b>. Вони показують, звідки приходять відвідувачі та як користуються сайтом: перегляди, кліки, прокручування, тип пристрою, приблизне місце. Clarity також записує дії на сторінці. Відмова не впливає на роботу сайту, а змінити вибір можна будь-коли за посиланням «Cookies» унизу головної сторінки.</p><p>Ваша відповідь зберігається в браузері 180 днів, джерело першого переходу 90 днів. Cookies Google Analytics (<code>_ga</code>, <code>_ga_…</code>) діють до 180 днів, Clarity (<code>_clck</code>, <code>_clsk</code>) до 1 року.</p>`,
+  },
+  en: {
+    title: 'Privacy policy',
+    draft: '<b>Draft.</b> This text still needs a legal review, and the highlighted gaps must be filled in.',
+    parts: [
+      ['Who is responsible for your data', `<p>Data controller: <mark>[full legal name, legal form, registration number, address]</mark>, “Kovach Corporation” or “we” below. Contact: ${CONTACTS}, <mark>[email for data requests]</mark>.</p>`],
+      ['What we receive', `<ul><li><b>Request forms:</b> your phone number or Telegram, plus your name and a description of your request if you add them.</li><li><b>Review form:</b> company name, industry, your name, role, review text and contact.</li><li><b>Sent with a form:</b> page address, language, the site you came from and campaign tags (UTM) from the link.</li><li><b>Technical data:</b> IP address, browser type and time of the request, which the site host and our server see automatically: the server receives the forms and supplies exchange rates and reviews to the page.</li></ul>`],
+      ['Why, and on what legal basis', `<ul><li>To answer your request, run the audit or estimate a price: steps taken at your request before a contract (Art. 6(1)(b) GDPR) and your consent.</li><li>To publish a review: your consent. We publish only after checking it, and never publish the contact from the review form.</li><li>To keep the site running and secure: our legitimate interest (Art. 6(1)(f) GDPR).</li></ul><p>We do not sell your data or make fully automated decisions about you.</p>`],
+      ['Who else can access the data', `<ul><li><b>Netlify</b> (USA): site hosting.</li><li><b>Our n8n automation server</b>, <mark>[hosting provider and country]</mark>: receives the forms and stores reviews.</li><li><b>Telegram</b>: delivers request and review notifications to us.</li></ul><p>Some of these services operate outside Ukraine and the EU. <mark>[transfer basis, for example standard contractual clauses]</mark></p>`],
+      ['How long we keep it', `<p>Requests: <mark>[for example, 12 months after the last contact]</mark> if we do not start working together. Reviews: while they are published or until you ask us to remove them.</p>`],
+      ['Cookies and browser storage', `<p>The <code>nf_lang</code> cookie remembers the language you chose for 1 year. Browser storage keeps the latest exchange rate for the calculator. The site needs both to work.</p>`],
+      ['Your rights', `<p>You can ask what data we hold about you, get a copy, correct or delete it, restrict or object to its use, or withdraw consent. Write to us using the contacts above and we will reply within 30 days. Withdrawing consent does not affect what was done before.</p><p>You can complain to the Ukrainian Parliament Commissioner for Human Rights or, if you are in the EU, to your national data protection authority.</p>`],
+      ['Changes', `<p>If we change this policy, we will update this page. Version date: <mark>[publication date]</mark>.</p>`],
+    ],
+    analytics: `<p>Only with your consent, we turn on <b>Google Analytics 4</b> and <b>Microsoft Clarity</b>. They show where visitors come from and how they use the site: page views, clicks, scrolling, device type and approximate location. Clarity also records activity on the page. The site works the same if you decline, and you can change your choice at any time with the “Cookies” link at the bottom of the home page.</p><p>Your answer is kept in the browser for 180 days and the source of your first visit for 90 days. Google Analytics cookies (<code>_ga</code>, <code>_ga_…</code>) last up to 180 days, Clarity cookies (<code>_clck</code>, <code>_clsk</code>) up to 1 year.</p>`,
+  },
+  ru: {
+    title: 'Политика конфиденциальности',
+    draft: '<b>Черновик.</b> Текст ещё должен проверить юрист, а выделенные места нужно заполнить.',
+    parts: [
+      ['Кто отвечает за данные', `<p>Владелец персональных данных: <mark>[полное название или ФИО, форма (ФОП/ТОВ), код, адрес]</mark>, далее «Kovach Corporation» или «мы». Связь: ${CONTACTS}, <mark>[эл. почта для запросов о данных]</mark>.</p>`],
+      ['Какие данные мы получаем', `<ul><li><b>Формы заявки:</b> номер телефона или Telegram, имя и описание запроса, если вы их укажете.</li><li><b>Форма отзыва:</b> название компании, сфера, имя, должность, текст отзыва и контакт.</li><li><b>Вместе с формой:</b> адрес страницы, язык, сайт, с которого вы пришли, и рекламные метки (UTM) из ссылки.</li><li><b>Технические данные:</b> IP-адрес, тип браузера и время запроса, которые автоматически видят хостинг сайта и наш сервер: он принимает формы и отдаёт странице курс валют и отзывы.</li></ul>`],
+      ['Зачем и на каком основании', `<ul><li>Чтобы ответить на заявку, провести аудит или рассчитать цену: это действия по вашему запросу до заключения договора (ст. 6(1)(b) GDPR) и ваше согласие.</li><li>Чтобы опубликовать отзыв: ваше согласие. Публикуем только после проверки. Контакт из формы отзыва не публикуем.</li><li>Чтобы сайт работал и был защищён: наш законный интерес (ст. 6(1)(f) GDPR).</li></ul><p>Мы не продаём ваши данные и не принимаем о вас полностью автоматизированных решений.</p>`],
+      ['Кто ещё имеет доступ к данным', `<ul><li><b>Netlify</b> (США): хостинг сайта.</li><li><b>Наш сервер автоматизации n8n</b>, <mark>[хостинг-провайдер и страна]</mark>: принимает формы и хранит отзывы.</li><li><b>Telegram</b>: туда приходят сообщения о заявках и отзывах.</li></ul><p>Часть этих сервисов работает за пределами Украины и ЕС. <mark>[основание для передачи данных, например стандартные договорные условия]</mark></p>`],
+      ['Сколько храним', `<p>Заявки: <mark>[например, 12 месяцев после последнего контакта]</mark>, если мы не начали сотрудничество. Отзывы: пока они опубликованы или пока вы не попросите их убрать.</p>`],
+      ['Cookies и память браузера', `<p>Cookie <code>nf_lang</code> запоминает выбранный язык на 1 год. В памяти браузера хранится последний курс валют для калькулятора. Это нужно для работы сайта.</p>`],
+      ['Ваши права', `<p>Вы можете узнать, какие данные о вас у нас есть, получить копию, исправить или удалить их, ограничить обработку, возразить против неё или отозвать согласие. Напишите нам по контактам выше, мы ответим в течение 30 дней. Отзыв согласия не влияет на то, что было сделано раньше.</p><p>Жалобу можно подать Уполномоченному Верховной Рады Украины по правам человека, а если вы в ЕС, то в орган по защите данных своей страны.</p>`],
+      ['Изменения', `<p>Если мы изменим эту политику, то обновим её на этой странице. Дата редакции: <mark>[дата публикации]</mark>.</p>`],
+    ],
+    analytics: `<p>Только с вашего согласия мы включаем <b>Google Analytics 4</b> и <b>Microsoft Clarity</b>. Они показывают, откуда приходят посетители и как пользуются сайтом: просмотры, клики, прокрутку, тип устройства, примерное место. Clarity также записывает действия на странице. Отказ не влияет на работу сайта, а изменить выбор можно в любое время по ссылке «Cookies» внизу главной страницы.</p><p>Ваш ответ хранится в браузере 180 дней, источник первого перехода 90 дней. Cookies Google Analytics (<code>_ga</code>, <code>_ga_…</code>) действуют до 180 дней, Clarity (<code>_clck</code>, <code>_clsk</code>) до 1 года.</p>`,
+  },
+};
+
+exports.policy = (lang, hasAnalytics) => {
+  const { title, draft, parts, analytics } = P[lang];
+  const body = parts.map(([h, html], i) => `<h2>${h}</h2>\n${html}${i === 5 && hasAnalytics ? analytics : ''}`).join('\n');
+  return { title, body: `<h1>${title}</h1>\n<p class="draft">${draft}</p>\n${body}` };
+};

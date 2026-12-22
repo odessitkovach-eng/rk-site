@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>__SITE_URL__/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/en/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/de/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/es/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/kontrol-dzvinkiv/</loc>
+  </url>
+</urlset>
