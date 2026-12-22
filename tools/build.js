@@ -12,21 +12,22 @@ const LANGS = ['uk', 'en', 'ru', 'pl', 'de', 'fr', 'es'];
 const LOCALE = { uk: 'uk_UA', en: 'en_US', ru: 'ru_RU', pl: 'pl_PL', de: 'de_DE', fr: 'fr_FR', es: 'es_ES' };
 const POLICY_LANGS = ['uk', 'en', 'ru'];
 const POLICY_NAME = { uk: 'Політика конфіденційності', en: 'Privacy policy', ru: 'Политика конфиденциальности', pl: 'Polityka prywatności', de: 'Datenschutzerklärung', fr: 'Politique de confidentialité', es: 'Política de privacidad' };
-// галочка согласия под каждой формой: [текст, подсказка, если не отмечена]
-const AGREE = {
-  uk: ['Погоджуюся на обробку моїх даних, щоб зі мною зв’язалися.', 'Поставте позначку про згоду, щоб ми могли вам відповісти'],
-  en: ['I agree to the use of my data so you can contact me.', 'Please tick the consent box so we can reply to you'],
-  ru: ['Даю согласие на обработку моих данных, чтобы со мной связались.', 'Отметьте согласие, чтобы мы могли вам ответить'],
-  pl: ['Zgadzam się na przetwarzanie moich danych w celu kontaktu ze mną.', 'Zaznacz zgodę, abyśmy mogli odpowiedzieć'],
-  de: ['Ich stimme der Verarbeitung meiner Daten zur Kontaktaufnahme zu.', 'Bitte stimmen Sie zu, damit wir Ihnen antworten können'],
-  fr: ['J’accepte que mes données soient utilisées pour me contacter.', 'Cochez la case de consentement pour que nous puissions vous répondre'],
-  es: ['Acepto el uso de mis datos para que se pongan en contacto conmigo.', 'Marca la casilla de consentimiento para que podamos responderte'],
+// строка под кнопкой каждой формы, {текст} становится ссылкой на политику
+const CONSENT = {
+  uk: 'Натискаючи кнопку, ви погоджуєтеся з {політикою конфіденційності}.',
+  en: 'By pressing the button, you agree to the {privacy policy}.',
+  ru: 'Нажимая кнопку, вы соглашаетесь с {политикой конфиденциальности}.',
+  pl: 'Klikając przycisk, akceptujesz {politykę prywatności}.',
+  de: 'Mit dem Klick auf den Button stimmen Sie der {Datenschutzerklärung} zu.',
+  fr: 'En cliquant sur le bouton, vous acceptez la {politique de confidentialité}.',
+  es: 'Al pulsar el botón, aceptas la {política de privacidad}.',
 };
 const NOT_FOUND = { uk: 'Такої сторінки немає. На головну', en: 'Page not found. Go to the home page' };
 const SITE = '__SITE_URL__'; // адрес подставляет tools/set-url.js при публикации
 const home = l => (l === 'uk' ? '/' : `/${l}/`);
 const policyUrl = l => home(POLICY_LANGS.includes(l) ? l : 'en') + 'privacy/';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const consent = l => `<p class="agree">${esc(CONSENT[l]).replace(/\{(.+)\}/, `<a href="${policyUrl(l)}" target="_blank" rel="noopener">$1</a>`)}</p>`;
 
 function swap(html, from, to) {
   const hit = typeof from === 'string' ? html.includes(from) : from.test(html);
@@ -54,7 +55,7 @@ const dictAt = src.indexOf('const T = {'), dictEnd = src.indexOf('</script>', di
 const T = new Function(src.slice(dictAt, dictEnd) + ';return T')();
 for (const l of LANGS) {
   if (!T[l]) throw new Error('Нет перевода: ' + l);
-  [T[l].cons, T[l].agree] = AGREE[l];
+  delete T[l].cons;
   const { title, desc, tail, tick, crm } = SEO[l], t = T[l];
   t.title = title; t.desc = desc;
   t.sub = swap(t.sub, /[^.]+\.$/, () => ' ' + tail);
@@ -88,10 +89,8 @@ src = swap(patchForm(src), '</body>', `<script defer src="${asset('analytics.js'
 src = swap(src, /function pick\(\)\{[\s\S]*?\n(?=const lab=)/, 'const pick=()=>document.documentElement.lang;\n');
 src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{const l=e.target.value;document.cookie='nf_lang='+l+';path=/;max-age=31536000;samesite=lax';location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};\n`);
 
-// без галочки форма не отправляется
-src = swap(src, 'async function post(form,data,ok,url=WEBHOOK){', "async function post(form,data,ok,url=WEBHOOK){\n if(!form.agree.checked){form.querySelector('.msg').textContent=t.agree;form.agree.focus();return}");
-src = swap(src, '</style>', `.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.4;color:#1d1440;cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}.agree a{color:#1d1440;text-underline-offset:3px}
-.sols{margin-top:clamp(36px,4vw,60px)}.sols ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sols a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:99px;background:var(--pal2);color:var(--ink);text-decoration:none;font-weight:500;line-height:1.2}.sols a:hover{background:var(--peach)}
+src = src.replace(/<p class="cons"[^>]*>[^<]*<\/p>/g, '');
+src = swap(src, '</style>', '.agree{margin:12px 0 0;font-size:13px;line-height:1.4;color:#1d1440}.agree a{color:inherit;text-underline-offset:3px}\n' + `.sols{margin-top:clamp(36px,4vw,60px)}.sols ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sols a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:99px;background:var(--pal2);color:var(--ink);text-decoration:none;font-weight:500;line-height:1.2}.sols a:hover{background:var(--peach)}
 .solf{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:clamp(28px,3.4vw,50px);font-size:15px;color:var(--mut)}.solf a{display:inline-block;padding:6px 0;text-decoration:none}.solf a:hover{color:#fff}.solf+.fin{margin-top:14px}
 .case .more{margin-top:16px}.case .more a{color:#fff;text-underline-offset:5px}
 </style>`);
@@ -132,8 +131,7 @@ ${alternates(LANGS, home)}
   h = h.replace(/<form[^>]*>[\s\S]*?<\/form>/g, form => {
     if (!form.includes('class="btn send"')) return form;
     forms++;
-    form = swap(form, /<p class="cons"[^>]*>[^<]*<\/p>/, '');
-    return swap(form, '<button class="btn send"', () => `<label class="agree"><input type="checkbox" name="agree" required><span><span data-i="cons">${esc(t.cons)}</span> ${link}</span></label>\n   <button class="btn send"`);
+    return swap(form, /<button class="btn send"[^>]*>[^<]*<\/button>/, b => `${b}${consent(l)}`);
   });
   if (forms !== 3) throw new Error('Ожидались 3 формы с контактом, найдено ' + forms);
   h = swap(h, /(<div class="fin">[\s\S]*?)<\/div>/, (_, a) => `${a}${link}</div>`);
@@ -193,7 +191,7 @@ ${['/kontrol-dzvinkiv/', ...PAGES.map(p => `/solutions/${p.slug}/`)].map(u => ` 
   const css = asset('site.css', siteCss + renderPage.css), analyticsJs = /<script defer src="([^"]+)"/.exec(src)[1];
   const solutions = og => PAGES.forEach(p => write(`/solutions/${p.slug}/index.html`, renderPage({
     p, all: PAGES, t: T.uk, src, css, analyticsJs, og, esc, SITE, ICONS, theme: vars.sea, font: fonts.cyrillic,
-    policy: `<a href="${policyUrl('uk')}">${POLICY_NAME.uk}</a>`,
+    consent: consent('uk'), policy: `<a href="${policyUrl('uk')}">${POLICY_NAME.uk}</a>`,
   })));
   const TYPES = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
   const server = http.createServer((q, r) => {

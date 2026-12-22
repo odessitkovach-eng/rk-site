@@ -1,5 +1,6 @@
 // Шаблон страницы услуги или ниши. Стили, логотип и кнопки берёт с главной, тексты из src/pages.js.
 const css = `
+.s-page .links{margin-left:auto}
 .s-hero{background:linear-gradient(115deg,var(--sea),var(--sand) 45%,var(--hB));padding-top:clamp(104px,10vw,150px)}
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin-bottom:22px}.crumbs li+li::before{content:"/";margin-right:10px}
 .s-hero h1{font-size:clamp(35px,5vw,74px);line-height:1.02;letter-spacing:-.045em;max-width:15em;hyphens:manual;overflow-wrap:break-word}
@@ -16,13 +17,14 @@ const css = `
 .s-faq{background:#fff}.s-faq .in{max-width:980px}.s-faq details{border-bottom:1px solid var(--rule2)}.s-faq details:first-of-type{margin-top:26px;border-top:1px solid var(--rule2)}.s-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:clamp(18px,1.6vw,23px);line-height:1.25;letter-spacing:-.015em}.s-faq summary::-webkit-details-marker{display:none}.s-faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--sea);display:grid;place-items:center;font-weight:500;line-height:1}.s-faq [open] summary::after{content:"–";background:var(--peach)}.s-faq details p{padding:0 52px 22px 0;max-width:44em}
 .s-page .card{position:static}.s-page .card h3{margin-bottom:6px}.s-near{margin-top:34px}.s-near a{font-weight:600;text-underline-offset:5px;display:inline-block;padding:7px 0}
 .s-end .big{margin-top:0}
+@media(max-width:1120px){.s-page .nav .btn{margin-left:auto}}
 @media(max-width:900px){.s-hero .acts .btn{width:100%}.s-rows{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.s-facts{grid-template-columns:minmax(0,1fr)}.s-faq details p{padding-right:0}}
 `;
 
 const need = (html, re) => { const m = re.exec(html); if (!m) throw new Error('В исходнике не найдено: ' + re); return m[0]; };
 
-function render({ p, all, t, src, css: cssFile, analyticsJs, og, esc, SITE, ICONS, theme, font, policy }) {
+function render({ p, all, t, src, css: cssFile, analyticsJs, og, esc, SITE, ICONS, theme, font, policy, consent }) {
   const url = `${SITE}/solutions/${p.slug}/`;
   const logo = need(src, /<a class="logo" href="#top"[\s\S]*?<\/a>/).replace('href="#top"', 'href="/"');
   const fab = need(src, /<div class="fab"[\s\S]*?<\/div>/).replace('id="fabT"', `id="fabT" aria-label="${esc(t.write)}"`).replace('id="fabC"', `id="fabC" aria-label="${esc(t.call)}"`);
@@ -35,7 +37,7 @@ function render({ p, all, t, src, css: cssFile, analyticsJs, og, esc, SITE, ICON
     { '@context': 'https://schema.org', '@type': 'Service', name: p.h1, serviceType: p.type, description: p.desc, url, areaServed: 'UA', provider: { '@type': 'ProfessionalService', name: 'Kovach Corporation', url: SITE + '/', telephone: '+380985026893' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Kovach Corporation', SITE + '/'], [p.short, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ];
-  const conf = { webhook, product: `Аудит: ${p.short}`, place: `Сторінка «${p.short}»`, t: { agree: t.agree, need: t.need, sending: t.sending, err: t.err } };
+  const conf = { webhook, product: `Аудит: ${p.short}`, place: `Сторінка «${p.short}»`, t: { need: t.need, sending: t.sending, err: t.err } };
   return `<!DOCTYPE html>
 <html lang="uk" data-v="2">
 <head>
@@ -87,8 +89,7 @@ ${ICONS}
    <label class="f"><span>${t.fNa}</span><input name="name" autocomplete="name" maxlength="80"></label>
    <label class="f"><span>${t.fPh}</span><input name="contact" autocomplete="tel" maxlength="80" required></label>
    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-   <label class="agree"><input type="checkbox" name="agree" required><span>${esc(t.cons)} ${policy}</span></label>
-   <button class="btn send">${t.s1}</button><p class="msg bad" role="alert"></p><p class="orT">${t.orT}</p><a class="btn tgb" href="${esc(tg)}" target="_blank" rel="noopener">${plane}<span>${t.write}</span></a>
+   <button class="btn send">${t.s1}</button>${consent}<p class="msg bad" role="alert"></p><p class="orT">${t.orT}</p><a class="btn tgb" href="${esc(tg)}" target="_blank" rel="noopener">${plane}<span>${t.write}</span></a>
   </form>
   <p class="done" id="leadOk" role="status" hidden>${t.ok}</p>
  </div>
@@ -103,7 +104,6 @@ ${fab}
 f.onsubmit=async e=>{e.preventDefault();m.textContent='';
  const c=f.contact.value.trim();
  if(c.length<5){m.textContent=C.t.need;f.contact.focus();return}
- if(!f.agree.checked){m.textContent=C.t.agree;f.agree.focus();return}
  const old=b.textContent;b.disabled=true;b.textContent=C.t.sending;
  try{const a=new AbortController(),k=setTimeout(()=>a.abort(),15000),q=new URLSearchParams(location.search),utm=['utm_source','utm_medium','utm_campaign'].map(x=>q.get(x)).filter(Boolean).join(' / ');
   const r=await fetch(C.webhook,{method:'POST',headers:{'Content-Type':'application/json'},signal:a.signal,body:JSON.stringify({product:C.product,name:f.elements.name.value,contact:c,comment:'',formPlace:C.place,website:f.website.value,utm,ref:document.referrer,...(window.KA?KA.source():{}),source:location.href.split('#')[0]+' (uk)'})});
