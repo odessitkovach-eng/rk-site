@@ -10,6 +10,16 @@ const LANGS = ['uk', 'en', 'ru', 'pl', 'de', 'fr', 'es'];
 const LOCALE = { uk: 'uk_UA', en: 'en_US', ru: 'ru_RU', pl: 'pl_PL', de: 'de_DE', fr: 'fr_FR', es: 'es_ES' };
 const POLICY_LANGS = ['uk', 'en', 'ru'];
 const POLICY_NAME = { uk: 'Політика конфіденційності', en: 'Privacy policy', ru: 'Политика конфиденциальности', pl: 'Polityka prywatności', de: 'Datenschutzerklärung', fr: 'Politique de confidentialité', es: 'Política de privacidad' };
+// галочка согласия под каждой формой: [текст, подсказка, если не отмечена]
+const AGREE = {
+  uk: ['Погоджуюся на обробку моїх даних, щоб зі мною зв’язалися.', 'Поставте позначку про згоду, щоб ми могли вам відповісти'],
+  en: ['I agree to the use of my data so you can contact me.', 'Please tick the consent box so we can reply to you'],
+  ru: ['Даю согласие на обработку моих данных, чтобы со мной связались.', 'Отметьте согласие, чтобы мы могли вам ответить'],
+  pl: ['Zgadzam się na przetwarzanie moich danych w celu kontaktu ze mną.', 'Zaznacz zgodę, abyśmy mogli odpowiedzieć'],
+  de: ['Ich stimme der Verarbeitung meiner Daten zur Kontaktaufnahme zu.', 'Bitte stimmen Sie zu, damit wir Ihnen antworten können'],
+  fr: ['J’accepte que mes données soient utilisées pour me contacter.', 'Cochez la case de consentement pour que nous puissions vous répondre'],
+  es: ['Acepto el uso de mis datos para que se pongan en contacto conmigo.', 'Marca la casilla de consentimiento para que podamos responderte'],
+};
 const NOT_FOUND = { uk: 'Такої сторінки немає. На головну', en: 'Page not found. Go to the home page' };
 const SITE = '__SITE_URL__'; // адрес подставляет tools/set-url.js при публикации
 const home = l => (l === 'uk' ? '/' : `/${l}/`);
@@ -40,7 +50,10 @@ for (const d of ['assets', 'privacy', ...LANGS]) fs.rmSync(path.join(OUT, d), { 
 let src = fs.readFileSync(path.join(SRC, 'site.html'), 'utf8');
 const dictAt = src.indexOf('const T = {'), dictEnd = src.indexOf('</script>', dictAt);
 const T = new Function(src.slice(dictAt, dictEnd) + ';return T')();
-for (const l of LANGS) if (!T[l]) throw new Error('Нет перевода: ' + l);
+for (const l of LANGS) {
+  if (!T[l]) throw new Error('Нет перевода: ' + l);
+  [T[l].cons, T[l].agree] = AGREE[l];
+}
 src = src.slice(0, dictAt) + '/*DICT*/\n' + src.slice(dictEnd);
 
 // цвета выбранного варианта
@@ -65,6 +78,11 @@ src = swap(patchForm(src), '</body>', `<script defer src="${asset('analytics.js'
 // язык задаёт адрес страницы, переключатель ведёт на другую страницу и сохраняет метки
 src = swap(src, /function pick\(\)\{[\s\S]*?\n(?=const lab=)/, 'const pick=()=>document.documentElement.lang;\n');
 src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{const l=e.target.value;document.cookie='nf_lang='+l+';path=/;max-age=31536000;samesite=lax';location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};\n`);
+
+// без галочки форма не отправляется
+src = swap(src, 'async function post(form,data,ok,url=WEBHOOK){', "async function post(form,data,ok,url=WEBHOOK){\n if(!form.agree.checked){form.querySelector('.msg').textContent=t.agree;form.agree.focus();return}");
+src = swap(src, '</style>', `.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.4;color:var(--ink);cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}.agree a{color:inherit;text-underline-offset:3px}
+</style>`);
 
 const alternates = (list, url) => list.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${url(l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${url('uk')}">`;
 const ICONS = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
@@ -97,7 +115,14 @@ ${alternates(LANGS, home)}
 <script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`);
   h = swap(h, /<img id="photo" alt=""/, `<img id="photo" loading="lazy" decoding="async" alt="${esc(t.f1)}"`);
   const link = `<a href="${policyUrl(l)}">${POLICY_NAME[l]}</a>`;
-  h = swap(h, /(<p class="cons")( data-i="cons")>([^<]*)<\/p>/g, (_, p, i, text) => `${p}><span${i}>${text}</span> ${link}</p>`);
+  let forms = 0;
+  h = h.replace(/<form[^>]*>[\s\S]*?<\/form>/g, form => {
+    if (!form.includes('class="btn send"')) return form;
+    forms++;
+    form = swap(form, /<p class="cons"[^>]*>[^<]*<\/p>/, '');
+    return swap(form, '<button class="btn send"', () => `<label class="agree"><input type="checkbox" name="agree" required><span><span data-i="cons">${esc(t.cons)}</span> ${link}</span></label>\n   <button class="btn send"`);
+  });
+  if (forms !== 3) throw new Error('Ожидались 3 формы с контактом, найдено ' + forms);
   h = swap(h, /(<div class="fin">[\s\S]*?)<\/div>/, (_, a) => `${a}${link}</div>`);
   for (const [id, html] of Object.entries(lists)) h = swap(h, new RegExp(`(<\\w+[^>]*id="${id}"[^>]*>)(?=</)`), (_, a) => a + html);
   return h;
