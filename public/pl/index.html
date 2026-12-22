@@ -576,7 +576,7 @@ function reviews(){const R=[...live,...REVIEWS];
  $('#rv').hidden=!R.length;
 }
 fetch(REVIEW_OUT).then(r=>r.json()).then(j=>{if(Array.isArray(j.reviews)){live=j.reviews;reviews()}}).catch(()=>{});
-$('#lang').onchange=e=>{const l=e.target.value;document.cookie='nf_lang='+l+';path=/;max-age=31536000;samesite=lax';location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};
+$('#lang').onchange=e=>{const l=e.target.value;location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};
 
 /* отделы: было и стало */
 function fold(n){open=n;[...$('#dep').children].slice(0,8).forEach((w,i)=>{w.classList.toggle('on',i==n);w.querySelector('button').setAttribute('aria-expanded',i==n)});if(host=='what')setShape(n<0?0:MAP[n])}

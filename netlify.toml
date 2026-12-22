@@ -34,49 +34,6 @@
   to = "/"
   status = 301
 
-# Главная на языке браузера. Выбор в меню сайта (cookie nf_lang) важнее
-[[redirects]]
-  from = "/"
-  to = "/en/"
-  status = 302
-  force = true
-  conditions = {Language = ["en"]}
-
-[[redirects]]
-  from = "/"
-  to = "/ru/"
-  status = 302
-  force = true
-  conditions = {Language = ["ru"]}
-
-[[redirects]]
-  from = "/"
-  to = "/pl/"
-  status = 302
-  force = true
-  conditions = {Language = ["pl"]}
-
-[[redirects]]
-  from = "/"
-  to = "/de/"
-  status = 302
-  force = true
-  conditions = {Language = ["de"]}
-
-[[redirects]]
-  from = "/"
-  to = "/fr/"
-  status = 302
-  force = true
-  conditions = {Language = ["fr"]}
-
-[[redirects]]
-  from = "/"
-  to = "/es/"
-  status = 302
-  force = true
-  conditions = {Language = ["es"]}
-
 [[headers]]
   for = "/*"
   [headers.values]

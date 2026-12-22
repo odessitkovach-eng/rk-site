@@ -79,7 +79,7 @@ src = swap(patchForm(src), '</body>', `<script defer src="${asset('analytics.js'
 
 // язык задаёт адрес страницы, переключатель ведёт на другую страницу и сохраняет метки
 src = swap(src, /function pick\(\)\{[\s\S]*?\n(?=const lab=)/, 'const pick=()=>document.documentElement.lang;\n');
-src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{const l=e.target.value;document.cookie='nf_lang='+l+';path=/;max-age=31536000;samesite=lax';location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};\n`);
+src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{const l=e.target.value;location.href=(l=='uk'?'/':'/'+l+'/')+location.search+location.hash};\n`);
 
 src = src.replace(/<p class="cons"[^>]*>[^<]*<\/p>/g, '');
 src = swap(src, '</style>', '.agree{margin:12px 0 0;font-size:13px;line-height:1.4;color:#1d1440}.agree a{color:inherit;text-underline-offset:3px}\n</style>');
