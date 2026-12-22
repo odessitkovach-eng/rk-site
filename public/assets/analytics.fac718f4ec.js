@@ -1,9 +1,10 @@
-// АНАЛИТИКА: Google Analytics 4 + Microsoft Clarity, согласие на cookies, UTM-метки.
+// АНАЛИТИКА: Google Analytics 4 + Microsoft Clarity + Meta Pixel, согласие на cookies, UTM-метки.
 // Подключение перед </body>: <script src="/assets/analytics.js" defer></script>. Форме нужны правки из patch-form.js
 (()=>{
-/* ===== НАСТРОЙКИ: впишите два идентификатора. Пусто = сервис выключен, окно cookies не показывается ===== */
+/* ===== НАСТРОЙКИ: впишите идентификаторы. Пусто = сервис выключен, окно cookies не показывается ===== */
 const GA_ID = "";      // Google Analytics, вид G-XXXXXXXXXX
 const CLARITY_ID = ""; // Microsoft Clarity, 10 букв и цифр
+const META_ID = "";    // Meta Pixel (Dataset ID) для рекламы в Facebook и Instagram, только цифры
 const DAYS = 180;      // сколько помним ответ о cookies, потом спрашиваем снова
 const UTM_DAYS = 90;   // сколько помним, откуда человек пришёл впервые
 
@@ -16,9 +17,21 @@ pl:["Czy możemy liczyć odwiedziny? Dzięki temu widzimy, co na stronie działa
 de:["Dürfen wir Besuche zählen? So sehen wir, was auf der Website funktioniert und was nicht. Sie funktioniert bei jeder Antwort gleich.","Erlauben","Ablehnen","Was genau erfasst wird","Google Analytics zählt Besuche, deren Herkunft und die angesehenen Abschnitte, Microsoft Clarity zeichnet die Nutzung der Seite auf. Beide Dienste setzen Cookies und erhalten technische Daten zu Ihrem Gerät. Ihre Eingaben in Formularen werden nicht an sie übermittelt. Sie können Ihre Wahl jederzeit über den Link „Cookies“ am Seitenende ändern.","Datenschutzerklärung (auf Englisch)"],
 es:["¿Nos permite contar las visitas? Así vemos qué funciona en el sitio y qué no. El sitio funciona igual sea cual sea su respuesta.","Permitir","Rechazar","Qué se recopila","Google Analytics cuenta las visitas, su procedencia y las secciones vistas, y Microsoft Clarity graba el uso de la página. Ambos servicios instalan cookies y reciben datos técnicos de su dispositivo. Lo que escribe en los formularios nunca se les envía. Puede cambiar de opinión en cualquier momento con el enlace «Cookies» al final de la página.","Política de privacidad (en inglés)"]};
 
+// добавки для рекламы: вопрос, что собирается, «Аналитика», «Реклама», «Сохранить выбор»; последнее: начало сообщения в Telegram
+const TM={
+uk:["Також просимо дозвіл для реклами у Facebook та Instagram.","Для реклами Meta Pixel передає Meta перегляд сторінки, факт заявки та натискання на Telegram.","Аналітика","Реклама Meta","Зберегти вибір","Вітаю! Пишу з сайту Kovach Corporation."],
+en:["We also ask for permission for Facebook and Instagram ads.","For ads, Meta Pixel tells Meta that a page was viewed, a request was sent or Telegram was opened.","Analytics","Meta ads","Save my choice","Hello! I'm writing from the Kovach Corporation website."],
+ru:["Также просим разрешение для рекламы в Facebook и Instagram.","Для рекламы Meta Pixel передаёт Meta просмотр страницы, факт заявки и нажатие на Telegram.","Аналитика","Реклама Meta","Сохранить выбор","Здравствуйте! Пишу с сайта Kovach Corporation."],
+fr:["Nous demandons aussi votre accord pour la publicité sur Facebook et Instagram.","Pour la publicité, Meta Pixel signale à Meta la consultation d’une page, l’envoi d’une demande et le clic vers Telegram.","Statistiques","Publicité Meta","Enregistrer mon choix","Bonjour ! Je vous écris depuis le site de Kovach Corporation."],
+pl:["Prosimy też o zgodę na potrzeby reklam na Facebooku i Instagramie.","Na potrzeby reklam Meta Pixel przekazuje firmie Meta wyświetlenie strony, fakt wysłania zgłoszenia i kliknięcie w Telegram.","Statystyka","Reklamy Meta","Zapisz wybór","Dzień dobry! Piszę ze strony Kovach Corporation."],
+de:["Außerdem bitten wir um Ihre Zustimmung für Werbung auf Facebook und Instagram.","Für Werbung meldet Meta Pixel an Meta, dass eine Seite angesehen, eine Anfrage gesendet oder Telegram geöffnet wurde.","Statistik","Meta-Werbung","Auswahl speichern","Guten Tag! Ich schreibe über die Website von Kovach Corporation."],
+es:["También pedimos permiso para la publicidad en Facebook e Instagram.","Para la publicidad, Meta Pixel comunica a Meta que se ha visto una página, enviado una solicitud o abierto Telegram.","Estadísticas","Publicidad de Meta","Guardar mi elección","¡Hola! Escribo desde el sitio web de Kovach Corporation."]};
+const tm=()=>TM[document.documentElement.lang]||TM.en;
+
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const on=!!(GA_ID||CLARITY_ID)&&location.protocol.startsWith('http'),age=x=>(Date.now()-x.d)/864e5;
-let ok=null,live=false;{const c=ls.get('ck');if(c&&age(c)<DAYS)ok=c.ok}
+const web=location.protocol.startsWith('http'),hasA=web&&!!(GA_ID||CLARITY_ID),hasM=web&&!!META_ID,on=hasA||hasM,age=x=>(Date.now()-x.d)/864e5;
+let live=false,ads=false; // live: аналитика работает, ads: пиксель работает
+let ok=ls.get('ck');if(!ok||!(age(ok)<DAYS))ok={}; // {a: аналитика, m: реклама, d: дата}; новый сервис спросит отдельно
 
 /* --- откуда пришёл человек --- */
 const now=(()=>{const q=new URLSearchParams(location.search),f={};
@@ -39,7 +52,11 @@ function source(){
 /* --- сервисы: грузятся только после согласия --- */
 const add=src=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s)};
 function start(){
- if(live||!on)return;live=true;
+ if(ok.m&&hasM&&!ads){ads=true;
+  const q=window.fbq=window._fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+  fbq('set','autoConfig',false,META_ID); // без автоматического чтения кнопок и форм
+  fbq('init',META_ID);fbq('track','PageView');add('https://connect.facebook.net/en_US/fbevents.js')}
+ if(!ok.a||!hasA||live)return;live=true;
  if(GA_ID){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js',new Date());gtag('config',GA_ID,{cookie_expires:DAYS*86400,allow_google_signals:false});
@@ -49,14 +66,22 @@ function start(){
 }
 // p: только служебные метки (место кнопки, вид заявки). Телефоны, имена и тексты сюда не попадают
 function ev(name,p={},mark=name){if(!live)return;try{if(GA_ID)gtag('event',name,{...p,site_lang:document.documentElement.lang});if(CLARITY_ID&&mark)clarity('event',mark)}catch(e){}}
-function wipe(){ls.del('src');const h=location.hostname.split('.');
- document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(_ga|_clck|_clsk)/.test(n)).forEach(n=>['',...h.map((_,i)=>h.slice(i).join('.'))].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')))}
+// события для рекламы: каждое не чаще раза за открытие страницы
+const px={};function meta(name,kind){const k=name+kind;if(!ads||px[k])return;px[k]=1;try{fbq('track',name,{content_name:kind})}catch(e){}}
+function wipe(){const h=location.hostname.split('.');
+ document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(_ga|_clck|_clsk|_fbp|_fbc)/.test(n)).forEach(n=>['',...h.map((_,i)=>h.slice(i).join('.'))].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')))}
+
+/* --- сообщение в Telegram уже начато, в конце код источника: человек видит его и может стереть --- */
+function sign(a){try{if(a.dataset.ka)return;const x=source(),u=new URL(a.href);let c=Object.values(x.utm_fields||{}).join('/');
+  if(!c&&x.ref)c=new URL(x.ref).host.replace(/^www\./,'');
+  u.searchParams.set('text',(u.searchParams.get('text')||tm()[5])+(c?'\n\n['+c.slice(0,120)+']':'')+'\n\n');
+  a.href=u.href.replace(/\+/g,'%20');a.dataset.ka=1}catch(e){}}
 
 /* --- события --- */
 const once={},first=(k,p)=>{if(!once[k]&&live){once[k]=1;ev(k,p)}};
 const place=e=>{const s=e.closest('.fab,dialog,footer,section');return !s?'top':s.id||s.classList[0]||s.tagName.toLowerCase()};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
- if(/^https:\/\/t\.me\//.test(h))ev('telegram_click',{place:place(a)});else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form')},true);
+ if(/^https:\/\/t\.me\//.test(h)){sign(a);ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form')},true);
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#calc'))first('calc_used')},true);
 for(const [id,n] of [['ideaD','idea_open'],['dlg','review_open']]){const d=document.getElementById(id);if(d)new MutationObserver(()=>{if(d.open)ev(n)}).observe(d,{attributes:true,attributeFilter:['open']})}
 // тексты посетителя скрыты в записях Clarity
@@ -95,25 +120,32 @@ window.KA={source,
  sent(form){try{delete forms[form.id];if(form.website&&form.website.value)return;
   if(form.id=='review')return ev('review_sent');
   const k=form.id=='ideaF'?'idea':document.querySelector('#t1[aria-selected=true]')?'price':'audit';
-  ev('generate_lead',{lead_type:k});ev('lead_'+k)}catch(e){}},
+  ev('generate_lead',{lead_type:k});ev('lead_'+k);meta('Lead',k)}catch(e){}},
  fail(form){ev('form_error',{form:form.id})}};
 
 /* --- окно согласия --- */
 if(!on)return;
 const st=document.createElement('style');st.textContent=`.ck{position:fixed;z-index:30;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 28px));max-height:70svh;overflow:auto;padding:20px 22px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 18px 50px -14px rgba(35,28,69,.45);font-size:15px;line-height:1.45}
 .ck[hidden]{display:none}.ck p{margin:0}.ck details{margin-top:8px;font-size:14px;color:var(--soft)}.ck details a{color:inherit;text-underline-offset:3px}.ck summary{cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ck button{min-height:46px;padding:8px 14px;border:0;border-radius:99px;background:var(--pal2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.ck{color-scheme:light}.ck .ckp{grid-template-columns:1fr;gap:4px}.ck .ckp[hidden]{display:none}.ckp label{display:flex;gap:10px;align-items:center;min-height:36px;color:var(--ink);cursor:pointer}.ckp input{width:20px;height:20px;margin:0;accent-color:var(--ink)}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ck button{min-height:46px;padding:8px 14px;border:0;border-radius:99px;background:var(--pal2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .ck button:hover{background:var(--sea)}.ck :focus-visible,.ckl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ckl{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:700px){.ck{left:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px);padding:16px 18px;font-size:14.5px}}`;document.head.append(st);
 const box=document.createElement('section');box.className='ck';box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label','Cookies');
 const P=document.createElement('p'),D=document.createElement('details'),S=document.createElement('summary'),I=document.createElement('p'),A=document.createElement('a'),B=document.createElement('div'),no=document.createElement('button'),yes=document.createElement('button');
-no.type=yes.type='button';D.append(S,I,A);B.append(no,yes);box.append(P,D,B);document.body.append(box);
-const words=()=>{const t=TX[document.documentElement.lang]||TX.en;[P,yes,no,S,I,A].forEach((e,i)=>e.textContent=t[i]);A.href=({uk:'/privacy/',ru:'/ru/privacy/'})[document.documentElement.lang]||'/en/privacy/'};
+const C=document.createElement('div'),save=document.createElement('button'),pick=['a','m'].map(k=>{const l=document.createElement('label'),i=document.createElement('input'),t=document.createElement('span');i.type='checkbox';i.checked=!!ok[k];l.append(i,t);return {i,t,l}});
+save.type='button';C.className='ckp';C.append(pick[0].l,pick[1].l,save);C.hidden=!(hasA&&hasM);
+no.type=yes.type='button';D.append(S,I,A,C);B.append(no,yes);box.append(P,D,B);document.body.append(box);
+const words=()=>{const t=TX[document.documentElement.lang]||TX.en;const m=tm();[P,yes,no,S,I,A].forEach((e,i)=>e.textContent=t[i]);
+ if(hasM){P.textContent+=' '+m[0];I.textContent+=' '+m[1];pick[0].t.textContent=m[2];pick[1].t.textContent=m[3];save.textContent=m[4]}A.href=({uk:'/privacy/',ru:'/ru/privacy/'})[document.documentElement.lang]||'/en/privacy/'};
 words();new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-yes.onclick=()=>{ok=true;ls.set('ck',{ok,d:Date.now()});box.hidden=true;keep();start()};
-no.onclick=()=>{ok=false;ls.set('ck',{ok,d:Date.now()});box.hidden=true;wipe();if(live)location.reload()}; // перезагрузка полностью останавливает уже запущенные сервисы
+const set=(a,m)=>{const off=live&&!a||ads&&!m;ok={d:Date.now()};if(hasA)ok.a=a;if(hasM)ok.m=m;ls.set('ck',ok);box.hidden=true;pick[0].i.checked=a;pick[1].i.checked=m;
+ if(a||m)keep();else ls.del('src');
+ if(off||!a&&!m)wipe();if(off)return location.reload(); // перезагрузка полностью останавливает уже запущенные сервисы
+ start()};
+yes.onclick=()=>set(hasA,hasM);no.onclick=()=>set(false,false);save.onclick=()=>set(pick[0].i.checked,pick[1].i.checked);
 const l=document.createElement('button');l.type='button';l.className='ckl';l.textContent='Cookies';l.onclick=()=>{box.hidden=false;yes.focus()};
 (document.querySelector('.end .fin')||document.body).append(l);
-if(ok===true){keep();start()}else if(ok===null)box.hidden=false;
+if(ok.a||ok.m){keep();start()}
+if(hasA&&ok.a===undefined||hasM&&ok.m===undefined)box.hidden=false;
 })();

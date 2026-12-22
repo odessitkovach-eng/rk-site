@@ -72,7 +72,8 @@ src = swap(src, /<link rel="preconnect"[^\n]*\n<link rel="stylesheet" href="http
 src = swap(src, /<meta name="claude:search"[^>]*>\n/, '');
 src = swap(src, /(<meta name="theme-color" content=")[^"]*/, (_, a) => a + vars.sea);
 const analytics = fs.readFileSync(path.join(SRC, 'analytics.js'), 'utf8');
-const hasAnalytics = /const (GA_ID|CLARITY_ID) = "[^"]+"/.test(analytics); // без ID аналитика выключена и в политике не упоминается
+// сервис без ID выключен и в политике не упоминается
+const enabled = { analytics: /const (GA_ID|CLARITY_ID) = "[^"]+"/.test(analytics), ads: /const META_ID = "[^"]+"/.test(analytics) };
 src = swap(patchForm(src), '</body>', `<script defer src="${asset('analytics.js', analytics)}"></script>\n</body>`);
 
 // язык задаёт адрес страницы, переключатель ведёт на другую страницу и сохраняет метки
@@ -154,7 +155,7 @@ ${body}
 }
 
 for (const l of POLICY_LANGS) {
-  const { title, body } = policy(l, hasAnalytics);
+  const { title, body } = policy(l, enabled);
   const nav = `<nav><a href="${home(l)}">Kovach Corporation</a>${POLICY_LANGS.filter(x => x !== l).map(x => `<a href="${policyUrl(x)}" hreflang="${x}">${{ uk: 'Українська', en: 'English', ru: 'Русский' }[x]}</a>`).join('')}</nav>`;
   const head = `<link rel="canonical" href="${SITE}${policyUrl(l)}">\n${alternates(POLICY_LANGS, policyUrl)}\n<meta name="robots" content="noindex,follow">\n`;
   write(policyUrl(l) + 'index.html', simple({ lang: l, title: `${title} | Kovach Corporation`, body: `${nav}\n${body}`, head }));
