@@ -9,7 +9,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/en/</loc>
@@ -20,7 +20,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/ru/</loc>
@@ -31,7 +31,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/pl/</loc>
@@ -42,7 +42,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/de/</loc>
@@ -53,7 +53,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/fr/</loc>
@@ -64,7 +64,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/es/</loc>
@@ -75,9 +75,27 @@
     <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/en/"/>
   </url>
   <url>
     <loc>__SITE_URL__/kontrol-dzvinkiv/</loc>
+  </url>
+  <url>
+    <loc>__SITE_URL__/solutions/vprovadzhennia-crm/</loc>
+  </url>
+  <url>
+    <loc>__SITE_URL__/solutions/chat-boty-ai/</loc>
+  </url>
+  <url>
+    <loc>__SITE_URL__/solutions/rekrutynhovi-ahentstva/</loc>
+  </url>
+  <url>
+    <loc>__SITE_URL__/solutions/avtoshkoly/</loc>
+  </url>
+  <url>
+    <loc>__SITE_URL__/solutions/vyrobnytstvo/</loc>
+  </url>
+  <url>
+    <loc>__SITE_URL__/solutions/kondyterski/</loc>
   </url>
 </urlset>
