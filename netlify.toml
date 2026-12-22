@@ -2,6 +2,13 @@
   command = "node tools/set-url.js"
   publish = "public"
 
+# Отдельной страницы про контроль звонков больше нет, старый адрес ведёт на главную
+[[redirects]]
+  from = "/kontrol-dzvinkiv/*"
+  to = "/"
+  status = 301
+  force = true
+
 # Короткие ссылки с метками для соцсетей
 [[redirects]]
   from = "/tg"

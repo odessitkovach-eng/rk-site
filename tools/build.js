@@ -92,7 +92,6 @@ src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{c
 src = src.replace(/<p class="cons"[^>]*>[^<]*<\/p>/g, '');
 src = swap(src, '</style>', '.agree{margin:12px 0 0;font-size:13px;line-height:1.4;color:#1d1440}.agree a{color:inherit;text-underline-offset:3px}\n' + `.sols{margin-top:clamp(36px,4vw,60px)}.sols ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sols a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:99px;background:var(--pal2);color:var(--ink);text-decoration:none;font-weight:500;line-height:1.2}.sols a:hover{background:var(--peach)}
 .solf{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:clamp(28px,3.4vw,50px);font-size:15px;color:var(--mut)}.solf a{display:inline-block;padding:6px 0;text-decoration:none}.solf a:hover{color:#fff}.solf+.fin{margin-top:14px}
-.case .more{margin-top:16px}.case .more a{color:#fff;text-underline-offset:5px}
 </style>`);
 const siteCss = /<style>([\s\S]*?)<\/style>/.exec(src)[1];
 
@@ -137,7 +136,6 @@ ${alternates(LANGS, home)}
   h = swap(h, /(<div class="fin">[\s\S]*?)<\/div>/, (_, a) => `${a}${link}</div>`);
   if (l === 'uk') { // страницы услуг пока только на украинском
     const list = PAGES.map(p => `<li><a href="/solutions/${p.slug}/">${esc(p.short)}</a></li>`).join('');
-    h = swap(h, /(<p data-i="cP">[^<]*<\/p>)/, (_, a) => `${a}<p class="more"><a href="/kontrol-dzvinkiv/">Докладніше про контроль дзвінків у Viber</a></p>`);
     h = swap(h, /(\n <a class="btn go"[^>]*data-i="b5")/, (_, a) => `\n <div class="sols"><h3>Рішення для вашої задачі</h3><ul>${list}</ul></div>${a}`);
     h = swap(h, '<div class="fin">', `<ul class="solf">${list}</ul><div class="fin">`);
   }
@@ -182,7 +180,7 @@ const links = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" hr
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map(l => `  <url>\n    <loc>${SITE}${home(l)}</loc>\n${links}\n  </url>`).join('\n')}
-${['/kontrol-dzvinkiv/', ...PAGES.map(p => `/solutions/${p.slug}/`)].map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>`).join('\n')}
+${PAGES.map(p => `/solutions/${p.slug}/`).map(u => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>`).join('\n')}
 </urlset>
 `);
 
