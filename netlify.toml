@@ -28,6 +28,12 @@
   to = "/?utm_source=recommendation&utm_medium=referral&utm_campaign=friends"
   status = 302
 
+# Старая страница про контроль звонков убрана
+[[redirects]]
+  from = "/kontrol-dzvinkiv/*"
+  to = "/"
+  status = 301
+
 # Главная на языке браузера. Выбор в меню сайта (cookie nf_lang) важнее
 [[redirects]]
   from = "/"

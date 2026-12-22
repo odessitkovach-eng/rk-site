@@ -164,9 +164,6 @@ const links = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" hr
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map(l => `  <url>\n    <loc>${SITE}${home(l)}</loc>\n${links}\n  </url>`).join('\n')}
-  <url>
-    <loc>${SITE}/kontrol-dzvinkiv/</loc>
-  </url>
 </urlset>
 `);
 

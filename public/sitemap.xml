@@ -77,7 +77,4 @@
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
   </url>
-  <url>
-    <loc>__SITE_URL__/kontrol-dzvinkiv/</loc>
-  </url>
 </urlset>
