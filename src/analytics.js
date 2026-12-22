@@ -8,31 +8,33 @@ const DAYS = 180;      // сколько помним ответ о cookies, п�
 const UTM_DAYS = 90;   // сколько помним, откуда человек пришёл впервые
 
 const TX={
-uk:["Дозволите рахувати відвідування? Так ми бачимо, що на сайті працює, а що ні. Сайт працює однаково за будь-якої відповіді.","Дозволити","Відхилити","Що саме збирається","Google Analytics рахує відвідування і джерела переходів, Microsoft Clarity записує рухи по сторінці. Обидва сервіси ставлять cookies і отримують технічні дані про пристрій. Те, що ви пишете у формах, туди не передається. Передумати можна будь-коли: посилання «Cookies» унизу сторінки.","Політика конфіденційності"],
-en:["May we count visits? It shows us what works on this site and what doesn't. The site works the same whatever you choose.","Allow","Decline","What is collected","Google Analytics counts visits and where they come from, Microsoft Clarity records how pages are used. Both set cookies and receive technical data about your device. What you type into forms is never sent to them. You can change your mind anytime with the “Cookies” link at the bottom of the page.","Privacy policy"],
-ru:["Разрешите считать посещения? Так мы видим, что на сайте работает, а что нет. Сайт работает одинаково при любом ответе.","Разрешить","Отклонить","Что именно собирается","Google Analytics считает посещения и источники переходов, Microsoft Clarity записывает движения по странице. Оба сервиса ставят cookies и получают технические данные об устройстве. То, что вы пишете в формах, туда не передаётся. Передумать можно в любой момент: ссылка «Cookies» внизу страницы.","Политика конфиденциальности"],
-fr:["Pouvons-nous mesurer les visites ? Cela nous montre ce qui fonctionne sur le site. Il reste identique quel que soit votre choix.","Autoriser","Refuser","Données collectées","Google Analytics compte les visites et leur provenance, Microsoft Clarity enregistre la navigation sur la page. Ces deux services déposent des cookies et reçoivent des données techniques sur votre appareil. Ce que vous saisissez dans les formulaires ne leur est jamais transmis. Vous pouvez changer d’avis à tout moment via le lien « Cookies » en bas de page.","Politique de confidentialité (en anglais)"],
-pl:["Czy możemy liczyć odwiedziny? Dzięki temu widzimy, co na stronie działa, a co nie. Strona działa tak samo przy każdej odpowiedzi.","Zezwól","Odrzuć","Co dokładnie zbieramy","Google Analytics liczy odwiedziny i źródła wejść, Microsoft Clarity nagrywa sposób korzystania ze strony. Obie usługi zapisują pliki cookie i otrzymują dane techniczne o urządzeniu. Treść wpisywana w formularzach nie jest im przekazywana. Decyzję można zmienić w każdej chwili: link „Cookies” na dole strony.","Polityka prywatności (po angielsku)"],
-de:["Dürfen wir Besuche zählen? So sehen wir, was auf der Website funktioniert und was nicht. Sie funktioniert bei jeder Antwort gleich.","Erlauben","Ablehnen","Was genau erfasst wird","Google Analytics zählt Besuche und deren Herkunft, Microsoft Clarity zeichnet die Nutzung der Seite auf. Beide Dienste setzen Cookies und erhalten technische Daten zu Ihrem Gerät. Ihre Eingaben in Formularen werden nicht an sie übermittelt. Sie können Ihre Wahl jederzeit über den Link „Cookies“ am Seitenende ändern.","Datenschutzerklärung (auf Englisch)"],
-es:["¿Nos permite contar las visitas? Así vemos qué funciona en el sitio y qué no. El sitio funciona igual sea cual sea su respuesta.","Permitir","Rechazar","Qué se recopila","Google Analytics cuenta las visitas y su procedencia, y Microsoft Clarity graba el uso de la página. Ambos servicios instalan cookies y reciben datos técnicos de su dispositivo. Lo que escribe en los formularios nunca se les envía. Puede cambiar de opinión en cualquier momento con el enlace «Cookies» al final de la página.","Política de privacidad (en inglés)"]};
+uk:["Дозволите рахувати відвідування? Так ми бачимо, що на сайті працює, а що ні. Сайт працює однаково за будь-якої відповіді.","Дозволити","Відхилити","Що саме збирається","Google Analytics рахує відвідування, джерела переходів і переглянуті розділи, Microsoft Clarity записує рухи по сторінці. Обидва сервіси ставлять cookies і отримують технічні дані про пристрій. Те, що ви пишете у формах, туди не передається. Передумати можна будь-коли: посилання «Cookies» унизу сторінки.","Політика конфіденційності"],
+en:["May we count visits? It shows us what works on this site and what doesn't. The site works the same whatever you choose.","Allow","Decline","What is collected","Google Analytics counts visits, where they come from and which sections are viewed, Microsoft Clarity records how pages are used. Both set cookies and receive technical data about your device. What you type into forms is never sent to them. You can change your mind anytime with the “Cookies” link at the bottom of the page.","Privacy policy"],
+ru:["Разрешите считать посещения? Так мы видим, что на сайте работает, а что нет. Сайт работает одинаково при любом ответе.","Разрешить","Отклонить","Что именно собирается","Google Analytics считает посещения, источники переходов и просмотренные разделы, Microsoft Clarity записывает движения по странице. Оба сервиса ставят cookies и получают технические данные об устройстве. То, что вы пишете в формах, туда не передаётся. Передумать можно в любой момент: ссылка «Cookies» внизу страницы.","Политика конфиденциальности"],
+fr:["Pouvons-nous mesurer les visites ? Cela nous montre ce qui fonctionne sur le site. Il reste identique quel que soit votre choix.","Autoriser","Refuser","Données collectées","Google Analytics compte les visites, leur provenance et les sections consultées, Microsoft Clarity enregistre la navigation sur la page. Ces deux services déposent des cookies et reçoivent des données techniques sur votre appareil. Ce que vous saisissez dans les formulaires ne leur est jamais transmis. Vous pouvez changer d’avis à tout moment via le lien « Cookies » en bas de page.","Politique de confidentialité (en anglais)"],
+pl:["Czy możemy liczyć odwiedziny? Dzięki temu widzimy, co na stronie działa, a co nie. Strona działa tak samo przy każdej odpowiedzi.","Zezwól","Odrzuć","Co dokładnie zbieramy","Google Analytics liczy odwiedziny, źródła wejść i przeglądane sekcje, Microsoft Clarity nagrywa sposób korzystania ze strony. Obie usługi zapisują pliki cookie i otrzymują dane techniczne o urządzeniu. Treść wpisywana w formularzach nie jest im przekazywana. Decyzję można zmienić w każdej chwili: link „Cookies” na dole strony.","Polityka prywatności (po angielsku)"],
+de:["Dürfen wir Besuche zählen? So sehen wir, was auf der Website funktioniert und was nicht. Sie funktioniert bei jeder Antwort gleich.","Erlauben","Ablehnen","Was genau erfasst wird","Google Analytics zählt Besuche, deren Herkunft und die angesehenen Abschnitte, Microsoft Clarity zeichnet die Nutzung der Seite auf. Beide Dienste setzen Cookies und erhalten technische Daten zu Ihrem Gerät. Ihre Eingaben in Formularen werden nicht an sie übermittelt. Sie können Ihre Wahl jederzeit über den Link „Cookies“ am Seitenende ändern.","Datenschutzerklärung (auf Englisch)"],
+es:["¿Nos permite contar las visitas? Así vemos qué funciona en el sitio y qué no. El sitio funciona igual sea cual sea su respuesta.","Permitir","Rechazar","Qué se recopila","Google Analytics cuenta las visitas, su procedencia y las secciones vistas, y Microsoft Clarity graba el uso de la página. Ambos servicios instalan cookies y reciben datos técnicos de su dispositivo. Lo que escribe en los formularios nunca se les envía. Puede cambiar de opinión en cualquier momento con el enlace «Cookies» al final de la página.","Política de privacidad (en inglés)"]};
 
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const on=!!(GA_ID||CLARITY_ID)&&location.protocol.startsWith('http'),age=x=>(Date.now()-x.d)/864e5;
 let ok=null,live=false;{const c=ls.get('ck');if(c&&age(c)<DAYS)ok=c.ok}
 
 /* --- откуда пришёл человек --- */
-const now=(()=>{const q=new URLSearchParams(location.search),v=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>(q.get(k)||'').trim().slice(0,50)).filter(Boolean);
- if(!v.length&&q.get('gclid'))v.push('google','cpc');
+const now=(()=>{const q=new URLSearchParams(location.search),f={};
+ for(const k of ['source','medium','campaign','content','term']){const x=(q.get('utm_'+k)||'').trim().slice(0,50);if(x)f[k]=x}
+ if(!Object.keys(f).length&&q.get('gclid')){f.source='google';f.medium='cpc'}
+ const v=Object.values(f);
  let r='';try{if(document.referrer&&new URL(document.referrer).host!=location.host)r=document.referrer.slice(0,200)}catch(e){}
- return {u:v.join(' / '),r,d:Date.now()}})();
+ return {u:v.join(' / '),f,r,d:Date.now()}})();
 const old=ls.get('src'),kept=old&&age(old)<UTM_DAYS?old:null;
 // запоминаем в браузере только после согласия; до него источник живёт в самой странице
 const keep=()=>{if(now.u||now.r&&!(kept&&kept.u))ls.set('src',now)};
 function source(){
- if(now.u||!kept)return {utm:now.u,ref:now.r};
+ if(now.u||!kept)return {utm:now.u,utm_fields:now.f,ref:now.r};
  const day=new Date(kept.d).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit'});
- if(kept.u)return {utm:kept.u+' (перехід '+day+', повернення)',ref:now.r};
- return {utm:'',ref:now.r||kept.r}}
+ if(kept.u)return {utm:kept.u+' (перехід '+day+', повернення)',utm_fields:kept.f||{},ref:now.r};
+ return {utm:'',utm_fields:{},ref:now.r||kept.r}}
 
 /* --- сервисы: грузятся только после согласия --- */
 const add=src=>{const s=document.createElement('script');s.async=true;s.src=src;document.head.append(s)};
@@ -46,7 +48,7 @@ function start(){
   clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});add('https://www.clarity.ms/tag/'+CLARITY_ID)}
 }
 // p: только служебные метки (место кнопки, вид заявки). Телефоны, имена и тексты сюда не попадают
-function ev(name,p={}){if(!live)return;try{if(GA_ID)gtag('event',name,{...p,site_lang:document.documentElement.lang});if(CLARITY_ID)clarity('event',name)}catch(e){}}
+function ev(name,p={},mark=name){if(!live)return;try{if(GA_ID)gtag('event',name,{...p,site_lang:document.documentElement.lang});if(CLARITY_ID&&mark)clarity('event',mark)}catch(e){}}
 function wipe(){ls.del('src');const h=location.hostname.split('.');
  document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(_ga|_clck|_clsk)/.test(n)).forEach(n=>['',...h.map((_,i)=>h.slice(i).join('.'))].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')))}
 
@@ -60,9 +62,37 @@ for(const [id,n] of [['ideaD','idea_open'],['dlg','review_open']]){const d=docum
 // тексты посетителя скрыты в записях Clarity
 document.querySelectorAll('form,#ideaV,.calc .sum').forEach(e=>e.setAttribute('data-clarity-mask','true'));
 
+/* --- разделы: какие видел, какие прочитал, где задержался --- */
+// время идёт, только пока вкладка открыта и человек что-то делал последние 30 секунд
+const secs=[...document.querySelectorAll('main section,footer.end')].map(e=>({e,id:e.id||e.classList[0]||'top',
+ need:Math.min(15,Math.max(3,e.innerText.split(/\s+/).length/8)),all:0,sent:0,seen:false,read:false})); // need: секунд, чтобы считать раздел прочитанным
+let act=Date.now(),best='';
+['pointermove','pointerdown','keydown','scroll','touchmove'].forEach(n=>addEventListener(n,()=>{act=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(!live||document.hidden||Date.now()-act>3e4||document.querySelector('dialog[open]'))return;
+ const y=innerHeight*.45,s=secs.find(x=>{const b=x.e.getBoundingClientRect();return b.top<=y&&b.bottom>y});if(!s)return;
+ s.all++;
+ if(!s.seen){s.seen=true;ev('section_view',{section:s.id},'')}
+ if(!s.read&&s.all>=s.need){s.read=true;ev('section_read',{section:s.id},'read_'+s.id)}},1000);
+function flush(){if(!live)return;
+ for(const s of secs)if(s.all>s.sent){ev('section_time',{section:s.id,seconds:s.all-s.sent},'');s.sent=s.all}
+ const top=secs.reduce((a,b)=>b.all>a.all?b:a,secs[0]);
+ if(CLARITY_ID&&top&&top.all&&top.id!=best){best=top.id;clarity('set','longest_section',best)}
+ for(const id in forms)quit(id)}
+
+/* --- формы: коснулся, начал, нажал отправить, бросил. Уходит только название поля, никогда его содержимое --- */
+const NAMES={lead:'audit_or_price',ideaF:'idea',review:'review'},forms={};
+const which=t=>{const f=t.closest&&t.closest('form');return f&&NAMES[f.id]?f:null};
+document.addEventListener('focusin',e=>{const f=which(e.target);if(f&&f.id=='lead'&&e.target.matches('input,textarea'))first('lead_form_touch',{form:NAMES.lead})},true);
+document.addEventListener('input',e=>{const f=which(e.target);if(!f||!live||e.target.name=='website')return;
+ const s=forms[f.id]=forms[f.id]||{};s.field=e.target.name;if(!s.on){s.on=true;s.left=false;ev('lead_form_start',{form:NAMES[f.id]})}},true);
+document.addEventListener('submit',e=>{const f=which(e.target);if(f)ev('lead_form_try',{form:NAMES[f.id]})},true);
+function quit(id){const s=forms[id];if(s&&s.on&&!s.left){s.left=true;ev('lead_form_abandon',{form:NAMES[id],last_field:s.field})}}
+for(const [d,f] of [['ideaD','ideaF'],['dlg','review']]){const x=document.getElementById(d);if(x)x.addEventListener('close',()=>quit(f))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
+
 /* --- что вызывает форма сайта --- */
 window.KA={source,
- sent(form){try{if(form.website&&form.website.value)return;
+ sent(form){try{delete forms[form.id];if(form.website&&form.website.value)return;
   if(form.id=='review')return ev('review_sent');
   const k=form.id=='ideaF'?'idea':document.querySelector('#t1[aria-selected=true]')?'price':'audit';
   ev('generate_lead',{lead_type:k});ev('lead_'+k)}catch(e){}},
@@ -79,7 +109,7 @@ const st=document.createElement('style');st.textContent=`.ck{position:fixed;z-in
 const box=document.createElement('section');box.className='ck';box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label','Cookies');
 const P=document.createElement('p'),D=document.createElement('details'),S=document.createElement('summary'),I=document.createElement('p'),A=document.createElement('a'),B=document.createElement('div'),no=document.createElement('button'),yes=document.createElement('button');
 no.type=yes.type='button';D.append(S,I,A);B.append(no,yes);box.append(P,D,B);document.body.append(box);
-const words=()=>{const t=TX[document.documentElement.lang]||TX.en;[P,yes,no,S,I,A].forEach((e,i)=>e.textContent=t[i]);A.href={uk:'/privacy/',ru:'/ru/privacy/'}[document.documentElement.lang]||'/en/privacy/'};
+const words=()=>{const t=TX[document.documentElement.lang]||TX.en;[P,yes,no,S,I,A].forEach((e,i)=>e.textContent=t[i]);A.href=({uk:'/privacy/',ru:'/ru/privacy/'})[document.documentElement.lang]||'/en/privacy/'};
 words();new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 yes.onclick=()=>{ok=true;ls.set('ck',{ok,d:Date.now()});box.hidden=true;keep();start()};
 no.onclick=()=>{ok=false;ls.set('ck',{ok,d:Date.now()});box.hidden=true;wipe();if(live)location.reload()}; // перезагрузка полностью останавливает уже запущенные сервисы
