@@ -2,8 +2,8 @@
 // Подключение перед </body>: <script src="/assets/analytics.js" defer></script>. Форме нужны правки из patch-form.js
 (()=>{
 /* ===== НАСТРОЙКИ: впишите идентификаторы. Пусто = сервис выключен, окно cookies не показывается ===== */
-const GA_ID = "";      // Google Analytics, вид G-XXXXXXXXXX
-const CLARITY_ID = ""; // Microsoft Clarity, 10 букв и цифр
+const GA_ID = "G-J7PXEDCYRG";      // Google Analytics, вид G-XXXXXXXXXX
+const CLARITY_ID = "zx88g2aq4e"; // Microsoft Clarity, 10 букв и цифр
 const META_ID = "";    // Meta Pixel (Dataset ID) для рекламы в Facebook и Instagram, только цифры
 const DAYS = 180;      // сколько помним ответ о cookies, потом спрашиваем снова
 const UTM_DAYS = 90;   // сколько помним, откуда человек пришёл впервые

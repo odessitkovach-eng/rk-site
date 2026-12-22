@@ -73,7 +73,8 @@ src = swap(src, /<meta name="claude:search"[^>]*>\n/, '');
 src = swap(src, /(<meta name="theme-color" content=")[^"]*/, (_, a) => a + vars.sea);
 const analytics = fs.readFileSync(path.join(SRC, 'analytics.js'), 'utf8');
 // сервис без ID выключен и в политике не упоминается
-const enabled = { analytics: /const (GA_ID|CLARITY_ID) = "[^"]+"/.test(analytics), ads: /const META_ID = "[^"]+"/.test(analytics) };
+const has = id => new RegExp(`const ${id} = "[^"]+"`).test(analytics);
+const enabled = { ga: has('GA_ID'), clarity: has('CLARITY_ID'), ads: has('META_ID') };
 src = swap(patchForm(src), '</body>', `<script defer src="${asset('analytics.js', analytics)}"></script>\n</body>`);
 
 // язык задаёт адрес страницы, переключатель ведёт на другую страницу и сохраняет метки
