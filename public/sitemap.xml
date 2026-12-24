@@ -77,4 +77,389 @@
     <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
   </url>
+  <url>
+    <loc>__SITE_URL__/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/en/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ru/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/pl/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/de/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/fr/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/es/kontrol-dzvinkiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-dzvinkiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-dzvinkiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/en/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ru/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/pl/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/de/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/fr/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/es/vprovadzhennia-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/vprovadzhennia-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/vprovadzhennia-crm/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/en/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ru/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/pl/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/de/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/fr/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/es/ai-boty/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/ai-boty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/ai-boty/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/en/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ru/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/pl/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/de/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/fr/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/es/kontrol-prodazhiv/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/kontrol-prodazhiv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/kontrol-prodazhiv/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/en/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/ru/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/pl/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/de/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/fr/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
+  <url>
+    <loc>__SITE_URL__/es/rekrutynh/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="__SITE_URL__/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__SITE_URL__/en/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__SITE_URL__/ru/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="__SITE_URL__/pl/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="__SITE_URL__/de/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__SITE_URL__/es/rekrutynh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__SITE_URL__/rekrutynh/"/>
+  </url>
 </urlset>

@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), crypto
 const { chromium } = require('playwright');
 const { policy } = require('../src/privacy.js');
 const patchForm = require('./patch-form.js');
+const service = require('./service-page.js');
 
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'public');
 const LANGS = ['uk', 'en', 'ru', 'pl', 'de', 'fr', 'es'];
@@ -24,6 +25,7 @@ const NOT_FOUND = { uk: 'Такої сторінки немає. На голов
 const SITE = '__SITE_URL__'; // адрес подставляет tools/set-url.js при публикации
 const home = l => (l === 'uk' ? '/' : `/${l}/`);
 const policyUrl = l => home(POLICY_LANGS.includes(l) ? l : 'en') + 'privacy/';
+const svcUrl = (l, k) => home(l) + service.SLUG[k] + '/';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function swap(html, from, to) {
@@ -45,7 +47,7 @@ function asset(name, data) {
 }
 
 if (process.argv[2]) fs.copyFileSync(process.argv[2], path.join(SRC, 'site.html'));
-for (const d of ['assets', 'privacy', ...LANGS]) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+for (const d of ['assets', 'privacy', ...Object.values(service.SLUG), ...LANGS]) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 
 let src = fs.readFileSync(path.join(SRC, 'site.html'), 'utf8');
 const dictAt = src.indexOf('const T = {'), dictEnd = src.indexOf('</script>', dictAt);
@@ -75,7 +77,8 @@ const analytics = fs.readFileSync(path.join(SRC, 'analytics.js'), 'utf8');
 // сервис без ID выключен и в политике не упоминается
 const has = id => new RegExp(`const ${id} = "[^"]+"`).test(analytics);
 const enabled = { ga: has('GA_ID'), clarity: has('CLARITY_ID'), ads: has('META_ID') };
-src = swap(patchForm(src), '</body>', `<script defer src="${asset('analytics.js', analytics)}"></script>\n</body>`);
+const analyticsFile = asset('analytics.js', analytics), serviceFile = asset('service.js', fs.readFileSync(path.join(SRC, 'service.js')));
+src = swap(patchForm(src), '</body>', `<script defer src="${analyticsFile}"></script>\n</body>`);
 
 // язык задаёт адрес страницы, переключатель ведёт на другую страницу и сохраняет метки
 src = swap(src, /function pick\(\)\{[\s\S]*?\n(?=const lab=)/, 'const pick=()=>document.documentElement.lang;\n');
@@ -83,9 +86,27 @@ src = swap(src, /\$\('#lang'\)\.onchange=.*\n/, () => `$('#lang').onchange=e=>{c
 
 src = src.replace(/<p class="cons"[^>]*>[^<]*<\/p>/g, '');
 src = swap(src, '</style>', '.agree{margin:12px 0 0;font-size:13px;line-height:1.4;color:#1d1440}.agree a{color:inherit;text-underline-offset:3px}\n</style>');
+// страницы услуг берут те же стили отдельным файлом
+const cssFile = asset('site.css', /<style>([\s\S]*?)<\/style>/.exec(src)[1]);
 
 const alternates = (list, url) => list.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${url(l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${url('uk')}">`;
 const ICONS = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
+
+// общие строки <head>: иконки, адреса на всех языках, карточка для соцсетей, шрифт
+const meta = (l, addr, title, desc, og) => `${ICONS}
+<link rel="canonical" href="${SITE}${addr(l)}">
+${alternates(LANGS, addr)}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kovach Corporation">
+<meta property="og:locale" content="${LOCALE[l]}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}${addr(l)}">
+<meta property="og:image" content="${SITE}${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="${fonts[l === 'uk' || l === 'ru' ? 'cyrillic' : 'latin']}">`;
 
 function page(l, lists = {}, og = '') {
   const t = T[l], url = SITE + home(l);
@@ -93,24 +114,12 @@ function page(l, lists = {}, og = '') {
   h = swap(h, '<html lang="uk"', `<html lang="${l}"`);
   h = swap(h, '/*DICT*/', () => `const T = {${l}:${JSON.stringify(t).replace(/</g, '\\u003c')}};`);
   h = h.replace(/data-i="(\w+)"([^>]*)>[^<]*</g, (_, k, rest) => `data-i="${k}"${rest}>${t[k].replace(/&/g, '&amp;').replace(/</g, '&lt;')}<`);
+  h = h.replace(/href="svc:(\w+)"/g, (_, k) => `href="${svcUrl(l, k)}"`);
   h = swap(h, /<title>[^<]*<\/title>/, () => `<title>${esc(t.title)}</title>`);
   h = swap(h, /<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(t.desc)}">`);
   h = swap(h, `<option value="${l}">`, `<option value="${l}" selected>`);
   const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Kovach Corporation', alternateName: 'Ko&Co', url, description: t.desc, logo: SITE + '/logo.png', image: SITE + og, telephone: '+380985026893', sameAs: ['https://t.me/kovach_rodion'], founder: { '@type': 'Person', name: t.f1 }, availableLanguage: LANGS };
-  h = swap(h, /<link rel="icon"[^>]*>/, () => `${ICONS}
-<link rel="canonical" href="${url}">
-${alternates(LANGS, home)}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Kovach Corporation">
-<meta property="og:locale" content="${LOCALE[l]}">
-<meta property="og:title" content="${esc(t.title)}">
-<meta property="og:description" content="${esc(t.desc)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}${og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="${fonts[l === 'uk' || l === 'ru' ? 'cyrillic' : 'latin']}">
+  h = swap(h, /<link rel="icon"[^>]*>/, () => `${meta(l, home, t.title, t.desc, og)}
 <link rel="preload" as="image" href="${images[0]}">
 <script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`);
   h = swap(h, /<img id="photo" alt=""/, `<img id="photo" loading="lazy" decoding="async" alt="${esc(t.f1)}"`);
@@ -121,7 +130,7 @@ ${alternates(LANGS, home)}
     forms++;
     return swap(form, /<button class="btn send"[^>]*>[^<]*<\/button>/, b => `${b}<p class="agree">${esc(CONSENT[l]).replace(/\{(.+)\}/, `<a href="${policyUrl(l)}" target="_blank" rel="noopener">$1</a>`)}</p>`);
   });
-  if (forms !== 2) throw new Error('Ожидались 2 формы с контактом, найдено ' + forms);
+  if (forms !== 1) throw new Error('Ожидалась одна форма с контактом, найдено ' + forms);
   h = swap(h, /(<div class="fin">[\s\S]*?)<\/div>/, (_, a) => `${a}${link}</div>`);
   for (const [id, html] of Object.entries(lists)) h = swap(h, new RegExp(`(<\\w+[^>]*id="${id}"[^>]*>)(?=</)`), (_, a) => a + html);
   return h;
@@ -160,10 +169,13 @@ for (const l of POLICY_LANGS) {
 }
 write('404.html', simple({ lang: 'uk', title: '404', body: `<h1>404</h1><p><a href="/">${NOT_FOUND.uk}</a></p><p lang="en"><a href="/en/">${NOT_FOUND.en}</a></p>`, head: '<meta name="robots" content="noindex">\n' }));
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-const links = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${home(l)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
+const addresses = [home, ...Object.keys(service.SLUG).map(k => l => svcUrl(l, k))];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.map(l => `  <url>\n    <loc>${SITE}${home(l)}</loc>\n${links}\n  </url>`).join('\n')}
+${addresses.flatMap(url => {
+  const links = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${url(l)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${url('uk')}"/>`;
+  return LANGS.map(l => `  <url>\n    <loc>${SITE}${url(l)}</loc>\n${links}\n  </url>`);
+}).join('\n')}
 </urlset>
 `);
 
@@ -210,7 +222,15 @@ ${LANGS.map(l => `  <url>\n    <loc>${SITE}${home(l)}</loc>\n${links}\n  </url>`
 <div style="font-size:62px;font-weight:600;letter-spacing:-.045em;line-height:1.04">${esc(t.h1a)}</div>
 <div><span style="display:inline-block;background:${vars.peach};border-radius:99px;padding:16px 30px;font-size:27px;font-weight:600">${esc(t.cta)}</span></div></div>
 <img src="${images[1]}" style="width:500px;height:630px;object-fit:cover"></div>`, { type: 'jpeg', quality: 84 });
-      write(home(l) + 'index.html', page(l, lists[l], asset(`og-${l}.jpg`, jpg)));
+      const og = asset(`og-${l}.jpg`, jpg), html = page(l, lists[l], og);
+      write(home(l) + 'index.html', html);
+      for (const key of Object.keys(service.SLUG)) {
+        const p = service.TEXT[l].pages[key];
+        write(svcUrl(l, key) + 'index.html', service.page({ l, key, t, home: html,
+          url: { site: SITE, home: home(l), svc: k => svcUrl(l, k) },
+          head: `<meta name="theme-color" content="${vars.sea}">\n${meta(l, x => svcUrl(x, key), p.title, p.desc, og)}`,
+          assets: { css: cssFile, js: serviceFile, analytics: analyticsFile, img: images[0] } }));
+      }
     }
   } finally { await browser.close(); server.close(); }
   console.log('Готово: public/');

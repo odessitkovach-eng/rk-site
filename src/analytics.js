@@ -26,6 +26,8 @@ fr:["Nous demandons aussi votre accord pour la publicité sur Facebook et Instag
 pl:["Prosimy też o zgodę na potrzeby reklam na Facebooku i Instagramie.","Na potrzeby reklam Meta Pixel przekazuje firmie Meta wyświetlenie strony, fakt wysłania zgłoszenia i kliknięcie w Telegram.","Statystyka","Reklamy Meta","Zapisz wybór","Dzień dobry! Piszę ze strony Kovach Corporation."],
 de:["Außerdem bitten wir um Ihre Zustimmung für Werbung auf Facebook und Instagram.","Für Werbung meldet Meta Pixel an Meta, dass eine Seite angesehen, eine Anfrage gesendet oder Telegram geöffnet wurde.","Statistik","Meta-Werbung","Auswahl speichern","Guten Tag! Ich schreibe über die Website von Kovach Corporation."],
 es:["También pedimos permiso para la publicidad en Facebook e Instagram.","Para la publicidad, Meta Pixel comunica a Meta que se ha visto una página, enviado una solicitud o abierto Telegram.","Estadísticas","Publicidad de Meta","Guardar mi elección","¡Hola! Escribo desde el sitio web de Kovach Corporation."]};
+// узкая полоса: «Подробнее», «Да», «Нет»; вопрос берётся из первого предложения TX, остальное показывается по «Подробнее»
+const TS={uk:["Докладніше","Так","Ні"],en:["Details","Yes","No"],ru:["Подробнее","Да","Нет"],fr:["Détails","Oui","Non"],pl:["Więcej","Tak","Nie"],de:["Details","Ja","Nein"],es:["Detalles","Sí","No"]};
 const tm=()=>TM[document.documentElement.lang]||TM.en;
 
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -72,7 +74,7 @@ function wipe(){const h=location.hostname.split('.');
  document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(_ga|_clck|_clsk|_fbp|_fbc)/.test(n)).forEach(n=>['',...h.map((_,i)=>h.slice(i).join('.'))].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')))}
 
 /* --- сообщение в Telegram уже начато, в конце код источника: человек видит его и может стереть --- */
-function sign(a){try{if(a.dataset.ka===a.href||a.id=='tgR')return;const x=source(),u=new URL(a.href);let c=Object.values(x.utm_fields||{}).join('/');
+function sign(a){try{if(a.dataset.ka===a.href)return;const x=source(),u=new URL(a.href);let c=Object.values(x.utm_fields||{}).join('/');
   if(!c&&x.ref)c=new URL(x.ref).host.replace(/^www\./,'');
   u.searchParams.set('text',(u.searchParams.get('text')||tm()[5])+(c?'\n\n['+c.slice(0,120)+']':'')+'\n\n');
   a.href=u.href.replace(/\+/g,'%20');a.dataset.ka=a.href}catch(e){}}
@@ -81,13 +83,15 @@ function sign(a){try{if(a.dataset.ka===a.href||a.id=='tgR')return;const x=source
 const once={},first=(k,p)=>{if(!once[k]&&live){once[k]=1;ev(k,p)}};
 const place=e=>{const s=e.closest('.fab,dialog,footer,section');return !s?'top':s.id||s.classList[0]||s.tagName.toLowerCase()};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
- if(/^https:\/\/t\.me\//.test(h)){ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form')},true);
+ if(/^https:\/\/t\.me\//.test(h)){ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form');else if(/^\/([a-z]{2}\/)?[a-z-]{5,}\//.test(h))ev('service_open',{service:h.split('/').filter(Boolean).pop(),place:place(a)})},true);
+// метки рекламы не теряются при переходе на страницу услуги и обратно
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/"]');if(a&&location.search&&!a.search)a.search=location.search},true);
 // подпись после обработчиков страницы: кнопки у форм сами ставят свой текст в момент нажатия
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(a)sign(a)});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#calc'))first('calc_used')},true);
-for(const [id,n] of [['ideaD','idea_open'],['dlg','review_open']]){const d=document.getElementById(id);if(d)new MutationObserver(()=>{if(d.open)ev(n)}).observe(d,{attributes:true,attributeFilter:['open']})}
+{const d=document.getElementById('ideaD');if(d)new MutationObserver(()=>{if(d.open)ev('form_open',{kind:document.getElementById('lead').dataset.kind||'audit'})}).observe(d,{attributes:true,attributeFilter:['open']})}
 // тексты посетителя скрыты в записях Clarity
-document.querySelectorAll('form,#ideaV,.calc .sum').forEach(e=>e.setAttribute('data-clarity-mask','true'));
+document.querySelectorAll('form,.calc .sum').forEach(e=>e.setAttribute('data-clarity-mask','true'));
 
 /* --- разделы: какие видел, какие прочитал, где задержался --- */
 // время идёт, только пока вкладка открыта и человек что-то делал последние 30 секунд
@@ -107,39 +111,42 @@ function flush(){if(!live)return;
  for(const id in forms)quit(id)}
 
 /* --- формы: коснулся, начал, нажал отправить, бросил. Уходит только название поля, никогда его содержимое --- */
-const NAMES={lead:'audit_or_price',ideaF:'idea',review:'review'},forms={};
+const NAMES={lead:'audit_or_price'},forms={};
 const which=t=>{const f=t.closest&&t.closest('form');return f&&NAMES[f.id]?f:null};
 document.addEventListener('focusin',e=>{const f=which(e.target);if(f&&f.id=='lead'&&e.target.matches('input,textarea'))first('lead_form_touch',{form:NAMES.lead})},true);
 document.addEventListener('input',e=>{const f=which(e.target);if(!f||!live||e.target.name=='website')return;
  const s=forms[f.id]=forms[f.id]||{};s.field=e.target.name;if(!s.on){s.on=true;s.left=false;ev('lead_form_start',{form:NAMES[f.id]})}},true);
 document.addEventListener('submit',e=>{const f=which(e.target);if(f)ev('lead_form_try',{form:NAMES[f.id]})},true);
 function quit(id){const s=forms[id];if(s&&s.on&&!s.left){s.left=true;ev('lead_form_abandon',{form:NAMES[id],last_field:s.field})}}
-for(const [d,f] of [['ideaD','ideaF'],['dlg','review']]){const x=document.getElementById(d);if(x)x.addEventListener('close',()=>quit(f))}
+{const x=document.getElementById('ideaD');if(x)x.addEventListener('close',()=>quit('lead'))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 
 /* --- что вызывает форма сайта --- */
 window.KA={source,
  sent(form){try{delete forms[form.id];if(form.website&&form.website.value)return;
-  if(form.id=='review')return ev('review_sent');
-  const k=form.id=='ideaF'?'idea':document.querySelector('#t1[aria-selected=true]')?'price':'audit';
+  const k=form.dataset.kind||'audit'; // audit, idea, service, price
   ev('generate_lead',{lead_type:k});ev('lead_'+k);meta('Lead',k)}catch(e){}},
  fail(form){ev('form_error',{form:form.id})}};
 
 /* --- окно согласия --- */
 if(!on)return;
-const st=document.createElement('style');st.textContent=`.ck{position:fixed;z-index:30;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 28px));max-height:70svh;overflow:auto;padding:20px 22px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 18px 50px -14px rgba(35,28,69,.45);font-size:15px;line-height:1.45}
-.ck[hidden]{display:none}.ck p{margin:0}.ck details{margin-top:8px;font-size:14px;color:var(--soft)}.ck details a{color:inherit;text-underline-offset:3px}.ck summary{cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-.ck{color-scheme:light}.ck .ckp{grid-template-columns:1fr;gap:4px}.ck .ckp[hidden]{display:none}.ckp label{display:flex;gap:10px;align-items:center;min-height:36px;color:var(--ink);cursor:pointer}.ckp input{width:20px;height:20px;margin:0;accent-color:var(--ink)}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ck button{min-height:46px;padding:8px 14px;border:0;border-radius:99px;background:var(--pal2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.ck button:hover{background:var(--sea)}.ck :focus-visible,.ckl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+const st=document.createElement('style');st.textContent=`.ck{position:fixed;z-index:17;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;background:#eeeafa;color:var(--ink);padding:5px var(--g);font-size:15px;line-height:1.25;border-top:1px solid #cfc8e6;max-height:70svh;overflow:auto;color-scheme:light}
+.ck[hidden],.ck [hidden]{display:none}.ck p{margin:0}.ck>p{margin-right:8px}.ck button{flex:none;min-width:56px;height:40px;padding:0 14px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.ck button:hover{background:var(--sea)}
+.ck .ckd{min-width:0;height:auto;padding:4px 0;background:none;font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.ck .ckd:hover{background:none}
+.cki{flex:1 0 100%;order:-1;max-width:62em;padding:10px 0 8px;font-size:14.5px;line-height:1.45}.cki p+p{margin-top:6px}.cki a{color:inherit;text-underline-offset:3px}
+.ckp{display:grid;gap:4px;margin-top:8px}.ckp label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}.ckp input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.ck :focus-visible,.ckl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ckl{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:700px){.ck{left:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px);padding:16px 18px;font-size:14.5px}}`;document.head.append(st);
+@media(max-width:1120px){.ck{bottom:calc(68px + env(safe-area-inset-bottom));min-height:49px;padding:4px 14px}}
+@media(max-width:560px){.ck{font-size:13px;gap:0 6px}.ck>p{flex:1;margin:0}.ck button{height:38px;min-width:48px}}`;document.head.append(st);
 const box=document.createElement('section');box.className='ck';box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label','Cookies');
-const P=document.createElement('p'),D=document.createElement('details'),S=document.createElement('summary'),I=document.createElement('p'),A=document.createElement('a'),B=document.createElement('div'),no=document.createElement('button'),yes=document.createElement('button');
+const P=document.createElement('p'),Q=document.createElement('span'),S=document.createElement('button'),D=document.createElement('div'),W=document.createElement('p'),I=document.createElement('p'),A=document.createElement('a'),no=document.createElement('button'),yes=document.createElement('button');
 const C=document.createElement('div'),save=document.createElement('button'),pick=['a','m'].map(k=>{const l=document.createElement('label'),i=document.createElement('input'),t=document.createElement('span');i.type='checkbox';i.checked=!!ok[k];l.append(i,t);return {i,t,l}});
 save.type='button';C.className='ckp';C.append(pick[0].l,pick[1].l,save);C.hidden=!(hasA&&hasM);
-no.type=yes.type='button';D.append(S,I,A,C);B.append(no,yes);box.append(P,D,B);document.body.append(box);
-const words=()=>{const t=TX[document.documentElement.lang]||TX.en;const m=tm();[P,yes,no,S,I,A].forEach((e,i)=>e.textContent=t[i]);
- if(hasM){P.textContent+=' '+m[0];I.textContent+=' '+m[1];pick[0].t.textContent=m[2];pick[1].t.textContent=m[3];save.textContent=m[4]}A.href=({uk:'/privacy/',ru:'/ru/privacy/'})[document.documentElement.lang]||'/en/privacy/'};
+no.type=yes.type=S.type='button';S.className='ckd';D.className='cki';D.hidden=true;P.append(Q,' ',S);D.append(W,I,A,C);box.append(P,yes,no,D);
+S.setAttribute('aria-expanded',false);S.onclick=()=>{D.hidden=!D.hidden;S.setAttribute('aria-expanded',!D.hidden)};document.body.append(box);
+const words=()=>{const t=TX[document.documentElement.lang]||TX.en;const m=tm();const s=TS[document.documentElement.lang]||TS.en,n=t[0].indexOf('?')+1;Q.textContent=t[0].slice(0,n);W.textContent=t[0].slice(n).trim();S.textContent=s[0];yes.textContent=s[1];no.textContent=s[2];I.textContent=t[4];A.textContent=t[5];
+ if(hasM){W.textContent+=' '+m[0];I.textContent+=' '+m[1];pick[0].t.textContent=m[2];pick[1].t.textContent=m[3];save.textContent=m[4]}A.href=({uk:'/privacy/',ru:'/ru/privacy/'})[document.documentElement.lang]||'/en/privacy/'};
 words();new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const set=(a,m)=>{const off=live&&!a||ads&&!m;ok={d:Date.now()};if(hasA)ok.a=a;if(hasM)ok.m=m;ls.set('ck',ok);box.hidden=true;pick[0].i.checked=a;pick[1].i.checked=m;
  if(a||m)keep();else ls.del('src');
