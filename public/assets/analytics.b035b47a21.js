@@ -72,16 +72,18 @@ function wipe(){const h=location.hostname.split('.');
  document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(_ga|_clck|_clsk|_fbp|_fbc)/.test(n)).forEach(n=>['',...h.map((_,i)=>h.slice(i).join('.'))].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')))}
 
 /* --- сообщение в Telegram уже начато, в конце код источника: человек видит его и может стереть --- */
-function sign(a){try{if(a.dataset.ka)return;const x=source(),u=new URL(a.href);let c=Object.values(x.utm_fields||{}).join('/');
+function sign(a){try{if(a.dataset.ka===a.href||a.id=='tgR')return;const x=source(),u=new URL(a.href);let c=Object.values(x.utm_fields||{}).join('/');
   if(!c&&x.ref)c=new URL(x.ref).host.replace(/^www\./,'');
   u.searchParams.set('text',(u.searchParams.get('text')||tm()[5])+(c?'\n\n['+c.slice(0,120)+']':'')+'\n\n');
-  a.href=u.href.replace(/\+/g,'%20');a.dataset.ka=1}catch(e){}}
+  a.href=u.href.replace(/\+/g,'%20');a.dataset.ka=a.href}catch(e){}}
 
 /* --- события --- */
 const once={},first=(k,p)=>{if(!once[k]&&live){once[k]=1;ev(k,p)}};
 const place=e=>{const s=e.closest('.fab,dialog,footer,section');return !s?'top':s.id||s.classList[0]||s.tagName.toLowerCase()};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
- if(/^https:\/\/t\.me\//.test(h)){sign(a);ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form')},true);
+ if(/^https:\/\/t\.me\//.test(h)){ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form')},true);
+// подпись после обработчиков страницы: кнопки у форм сами ставят свой текст в момент нажатия
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(a)sign(a)});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#calc'))first('calc_used')},true);
 for(const [id,n] of [['ideaD','idea_open'],['dlg','review_open']]){const d=document.getElementById(id);if(d)new MutationObserver(()=>{if(d.open)ev(n)}).observe(d,{attributes:true,attributeFilter:['open']})}
 // тексты посетителя скрыты в записях Clarity
