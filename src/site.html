@@ -211,7 +211,7 @@ dialog .top{display:flex;justify-content:space-between;gap:20px;align-items:star
 .big{margin-top:clamp(28px,3.4vw,48px)}
 .big div{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:8px}
 .big a{font-size:clamp(23px,2.5vw,38px);letter-spacing:-.035em;font-weight:500;text-decoration:none;line-height:1.3;white-space:nowrap}.big a:hover{color:var(--peach)}
-.big .mlT{margin-top:clamp(18px,2vw,28px)}.big .ml a{font-size:clamp(19px,1.7vw,26px);letter-spacing:-.02em}
+.big .ml{margin-top:10px}.big .ml a{font-size:clamp(19px,1.7vw,26px);letter-spacing:-.02em}
 .fin{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:clamp(28px,3.4vw,50px);font-size:15px;color:var(--mut)}.fin a{text-decoration:none;padding:6px 0}.fin a:hover{color:#fff}.fin :first-child{margin-right:auto;padding:6px 0}
 
 .lim{font-weight:600;font-size:clamp(19px,1.65vw,26px);line-height:1.25;letter-spacing:-.022em;margin-top:clamp(12px,2svh,22px);max-width:25em}
@@ -369,7 +369,7 @@ document.documentElement.dataset.view=viewOf(location.hash);</script>
  <div class="lang"><select id="lang" aria-label="Language"><option value="uk">Українська</option><option value="en">English</option><option value="ru">Русский</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select></div>
  <a class="btn k" href="#start" data-tab="0" data-i="cta">Безкоштовний аудит</a>
 </nav>
-<nav class="menu" id="menu"><a href="#top" data-i="pg0">Головна</a><a href="#about" data-i="pg1">Про нас</a><a href="#solutions" data-i="pg2">Послуги</a><a href="#how" data-i="pg3">Як працюємо</a><a href="#results" data-i="pg4">Результати</a><a href="#calc" data-i="pg5">Калькулятор</a><a href="#reviews" data-i="pg6">Відгуки</a></nav>
+<nav class="menu" id="menu"><a href="#top" data-i="pg0">Головна</a><a href="#about" data-i="pg1">Про нас</a><a href="#solutions" data-i="pg2">Послуги</a><a href="#how" data-i="pg3">Як працюємо</a><a href="#results" data-i="pg4">Результати</a><a href="#calc" data-i="pg5">Калькулятор</a><a href="#reviews" data-i="pg6">Відгуки</a><a href="#contacts" data-i="pg7">Контакти</a></nav>
 
 <main>
 <section class="hero" id="top" data-view="home"><div class="in">
@@ -484,8 +484,8 @@ document.documentElement.dataset.view=viewOf(location.hash);</script>
 </div>
 <footer class="end"><div class="in"><div class="eg">
  <div><h2 data-i="eH">Ви завжди можете більше</h2><p class="lead" data-i="eP">Є куди рости. Покажемо куди.</p><a class="btn go" href="#start" data-tab="0" data-i="cta">Безкоштовний аудит</a>
- <div class="big"><p data-i="or">Або одразу напишіть чи зателефонуйте</p><div><a href="https://t.me/kovach_rodion">@kovach_rodion</a><a href="tel:+380985026893">+380 98 502 68 93</a></div>
- <p class="mlT" data-i="mlT">Пошта асистентів, які працюють із заявками</p><div class="ml"><!--email_off--><a href="mailto:info@kovachcorp.com">info@kovachcorp.com</a><a href="mailto:assistant@kovachcorp.com">assistant@kovachcorp.com</a><!--/email_off--></div></div></div>
+ <div class="big" id="contacts"><p data-i="or">Зв’яжіться з нами</p><div><a href="https://t.me/kovach_rodion">@kovach_rodion</a><a href="tel:+380985026893">+380 98 502 68 93</a></div>
+ <div class="ml"><!--email_off--><a href="mailto:info@kovachcorp.com">info@kovachcorp.com</a><a href="mailto:assistant@kovachcorp.com">assistant@kovachcorp.com</a><!--/email_off--></div></div></div>
  <div class="metal" data-metal="end" aria-hidden="true"></div></div>
 <div class="fin"><span>© 2026 Kovach Corporation</span><a href="#about" data-i="pg1">Про нас</a><a href="#solutions" data-i="pg2">Послуги</a><a href="#how" data-i="pg3">Як працюємо</a><a href="#results" data-i="pg4">Результати</a><a href="#calc" data-i="pg5">Калькулятор</a><a href="#reviews" data-i="pg6">Відгуки</a></div></div></footer>
 
@@ -524,7 +524,7 @@ const T = {
 uk:{
  resP:"Тут лише найбільші та найяскравіші приклади. Загалом у нас 100+ успішних кейсів, але не всі компанії дозволяють публікувати свої історії.",
  tmG:"Весь процес від початку до кінця особисто контролює й супроводжує власник.",
- pg0:"Головна",pg1:"Про нас",pg2:"Послуги",pg3:"Як працюємо",pg4:"Результати",pg5:"Калькулятор",pg6:"Відгуки",pd1:"Родіон, наша команда і чому обирають нас",pd2:"CRM, AI, автоматизація, продажі, підбір людей і маркетинг",pd3:"П’ять кроків: від аудиту до підтримки",pd4:"Реальні кейси та приклад роботи системи",pd5:"Скільки рутина коштує вам на рік",pd6:"Що кажуть клієнти про роботу з нами",tr0t:"Технічний відділ",tr0p:"Впроваджує CRM, створює ботів і AI-агентів, з’єднує ваші програми між собою.",tr1t:"Рекрутери та HR",tr1p:"Шукають і відбирають людей, допомагають новачкам влитися в команду.",tr2t:"Координатори",tr2p:"Відповідають за контроль продажів і звітність: що зроблено, де зупинилося, який наступний крок.",tr3t:"Маркетологи та SMM",tr3p:"Налаштовують рекламу, ведуть соцмережі й рахують, що принесло продажі.",tr4t:"Операційний директор",tr4p:"Тримає терміни й порядок, щоб кожен етап ішов за планом.",tr5t:"Особистий асистент",tr5p:"Узгоджує час зустрічей і стежить, щоб жодне питання не загубилося.",nxL:"Далі",teH:"Команда, з якою ви познайомитеся",teP:"Як бренд ми працюємо рік. За нашими плечима 100+ успішних кейсів. Ми молода команда талановитих фахівців, і кожен відділ Родіон побудував особисто. У процесі роботи ви обов’язково познайомитеся з тими, хто веде ваш проєкт.",
+ pg0:"Головна",pg1:"Про нас",pg2:"Послуги",pg3:"Як працюємо",pg4:"Результати",pg5:"Калькулятор",pg6:"Відгуки",pg7:"Контакти",pd1:"Родіон, наша команда і чому обирають нас",pd2:"CRM, AI, автоматизація, продажі, підбір людей і маркетинг",pd3:"П’ять кроків: від аудиту до підтримки",pd4:"Реальні кейси та приклад роботи системи",pd5:"Скільки рутина коштує вам на рік",pd6:"Що кажуть клієнти про роботу з нами",tr0t:"Технічний відділ",tr0p:"Впроваджує CRM, створює ботів і AI-агентів, з’єднує ваші програми між собою.",tr1t:"Рекрутери та HR",tr1p:"Шукають і відбирають людей, допомагають новачкам влитися в команду.",tr2t:"Координатори",tr2p:"Відповідають за контроль продажів і звітність: що зроблено, де зупинилося, який наступний крок.",tr3t:"Маркетологи та SMM",tr3p:"Налаштовують рекламу, ведуть соцмережі й рахують, що принесло продажі.",tr4t:"Операційний директор",tr4p:"Тримає терміни й порядок, щоб кожен етап ішов за планом.",tr5t:"Особистий асистент",tr5p:"Узгоджує час зустрічей і стежить, щоб жодне питання не загубилося.",nxL:"Далі",teH:"Команда, з якою ви познайомитеся",teP:"Як бренд ми працюємо рік. За нашими плечима 100+ успішних кейсів. Ми молода команда талановитих фахівців, і кожен відділ Родіон побудував особисто. У процесі роботи ви обов’язково познайомитеся з тими, хто веде ваш проєкт.",
  tmH:"Починаєте з власника. Далі працює команда.",tmA:"Родіон, особисто",tmB:"Знайомство й аудит",tmC:"Кожен новий клієнт спершу говорить із власником. Родіон сам розбирається у вашому бізнесі й показує, з чого почати.",tmD:"Команда Kovach Corporation",tmE:"Впровадження й результат",tmF:"Далі до справи беруться талановиті фахівці з багатим досвідом. Кожну задачу веде той, хто знає її найкраще.",
  title:"Впровадження CRM, AI-боти та автоматизація бізнесу | Kovach",
  desc:"Впроваджуємо CRM, створюємо AI-ботів, автоматизуємо бізнес-процеси й підбираємо персонал. Спершу пілот, потім оплата. Безкоштовний аудит 45 хвилин.",
@@ -656,7 +656,7 @@ uk:{
  need:"Вкажіть телефон або Telegram",
  needAll:"Заповніть, будь ласка, усі поля",
  cons:"Надсилаючи форму, ви погоджуєтеся на обробку контактних даних для зв’язку з вами.",
- or:"Або одразу напишіть чи зателефонуйте", mlT:"Пошта асистентів, які працюють із заявками",
+ or:"Зв’яжіться з нами",
  whyH:"Чому саме ми",
  idea:"Ваша ідея",
  tick:["Автоматизація та AI","Підбір персоналу","Консультації для власників і CEO","Порядок у звітності","Навчання менеджерів","Маркетинг і таргет","SMM","Інтеграції будь-якої складності"],
@@ -732,7 +732,7 @@ uk:{
 ru:{
  resP:"Здесь только самые крупные и яркие примеры. Всего у нас 100+ успешных кейсов, но не все компании разрешают публиковать свои истории.",
  tmG:"Весь процесс от начала до конца лично контролирует и сопровождает собственник.",
- pg0:"Главная",pg1:"О нас",pg2:"Услуги",pg3:"Как работаем",pg4:"Результаты",pg5:"Калькулятор",pg6:"Отзывы",pd1:"Родион, наша команда и почему выбирают нас",pd2:"CRM, AI, автоматизация, продажи, подбор людей и маркетинг",pd3:"Пять шагов: от аудита до поддержки",pd4:"Реальные кейсы и пример работы системы",pd5:"Сколько рутина стоит вам в год",pd6:"Что говорят клиенты о работе с нами",tr0t:"Технический отдел",tr0p:"Внедряет CRM, создаёт ботов и AI-агентов, соединяет ваши программы между собой.",tr1t:"Рекрутеры и HR",tr1p:"Ищут и отбирают людей, помогают новичкам влиться в команду.",tr2t:"Координаторы",tr2p:"Отвечают за контроль продаж и отчётность: что сделано, где остановилось, какой следующий шаг.",tr3t:"Маркетологи и SMM",tr3p:"Настраивают рекламу, ведут соцсети и считают, что принесло продажи.",tr4t:"Операционный директор",tr4p:"Держит сроки и порядок, чтобы каждый этап шёл по плану.",tr5t:"Личный ассистент",tr5p:"Согласует время встреч и следит, чтобы ни один вопрос не потерялся.",nxL:"Дальше",teH:"Команда, с которой вы познакомитесь",teP:"Как бренд мы работаем год. За нашими плечами 100+ успешных кейсов. Мы молодая команда талантливых специалистов, и каждый отдел Родион построил лично. В процессе работы вы обязательно познакомитесь с теми, кто ведёт ваш проект.",
+ pg0:"Главная",pg1:"О нас",pg2:"Услуги",pg3:"Как работаем",pg4:"Результаты",pg5:"Калькулятор",pg6:"Отзывы",pg7:"Контакты",pd1:"Родион, наша команда и почему выбирают нас",pd2:"CRM, AI, автоматизация, продажи, подбор людей и маркетинг",pd3:"Пять шагов: от аудита до поддержки",pd4:"Реальные кейсы и пример работы системы",pd5:"Сколько рутина стоит вам в год",pd6:"Что говорят клиенты о работе с нами",tr0t:"Технический отдел",tr0p:"Внедряет CRM, создаёт ботов и AI-агентов, соединяет ваши программы между собой.",tr1t:"Рекрутеры и HR",tr1p:"Ищут и отбирают людей, помогают новичкам влиться в команду.",tr2t:"Координаторы",tr2p:"Отвечают за контроль продаж и отчётность: что сделано, где остановилось, какой следующий шаг.",tr3t:"Маркетологи и SMM",tr3p:"Настраивают рекламу, ведут соцсети и считают, что принесло продажи.",tr4t:"Операционный директор",tr4p:"Держит сроки и порядок, чтобы каждый этап шёл по плану.",tr5t:"Личный ассистент",tr5p:"Согласует время встреч и следит, чтобы ни один вопрос не потерялся.",nxL:"Дальше",teH:"Команда, с которой вы познакомитесь",teP:"Как бренд мы работаем год. За нашими плечами 100+ успешных кейсов. Мы молодая команда талантливых специалистов, и каждый отдел Родион построил лично. В процессе работы вы обязательно познакомитесь с теми, кто ведёт ваш проект.",
  tmH:"Начинаете с собственника. Дальше работает команда.",tmA:"Родион, лично",tmB:"Знакомство и аудит",tmC:"Каждый новый клиент сначала говорит с собственником. Родион сам разбирается в вашем бизнесе и показывает, с чего начать.",tmD:"Команда Kovach Corporation",tmE:"Внедрение и результат",tmF:"Дальше за дело берутся талантливые специалисты с богатым опытом. Каждую задачу ведёт тот, кто знает её лучше всего.",
  title:"Внедрение CRM, AI-боты и автоматизация бизнеса | Kovach",
  desc:"Внедряем CRM, создаём AI-ботов, автоматизируем бизнес-процессы и подбираем персонал. Сначала пилот, потом оплата. Бесплатный аудит 45 минут.",
@@ -864,7 +864,7 @@ ru:{
  need:"Укажите телефон или Telegram",
  needAll:"Заполните, пожалуйста, все поля",
  cons:"Отправляя форму, вы соглашаетесь на обработку контактных данных для связи с вами.",
- or:"Или сразу напишите либо позвоните", mlT:"Почта ассистентов, которые работают с заявками",
+ or:"Свяжитесь с нами",
  whyH:"Почему именно мы",
  idea:"Ваша идея",
  tick:["Автоматизация и AI","Подбор персонала","Консультации для владельцев и CEO","Порядок в отчётности","Обучение менеджеров","Маркетинг и таргет","SMM","Интеграции любой сложности"],
@@ -940,7 +940,7 @@ ru:{
 en:{
  resP:"These are just our biggest and brightest examples. We have 100+ successful cases in total, but not every company allows us to publish its story.",
  tmG:"The owner personally oversees and guides the whole process from start to finish.",
- pg0:"Home",pg1:"About us",pg2:"Services",pg3:"How we work",pg4:"Results",pg5:"Calculator",pg6:"Reviews",pd1:"Rodion, our team and why clients choose us",pd2:"CRM, AI, automation, sales, hiring and marketing",pd3:"Five steps, from audit to support",pd4:"Real cases and a system at work",pd5:"What routine costs you per year",pd6:"What clients say about working with us",tr0t:"Technical department",tr0p:"Rolls out CRM, builds bots and AI agents, and connects your software.",tr1t:"Recruiters and HR",tr1p:"Find and select people, and help newcomers settle into the team.",tr2t:"Coordinators",tr2p:"Take care of sales control and reporting: what’s done, what’s stuck and what comes next.",tr3t:"Marketers and SMM",tr3p:"Set up ads, run social media and track what brought in sales.",tr4t:"Operations director",tr4p:"Keeps deadlines and order, so every stage goes to plan.",tr5t:"Personal assistant",tr5p:"Arranges meeting times and makes sure no question gets lost.",nxL:"Next",teH:"The team you’ll get to know",teP:"We’ve been working as a brand for a year. We have 100+ successful cases behind us. We’re a young team of talented specialists, and Rodion built every department personally. As we work together, you’ll meet the people who run your project.",
+ pg0:"Home",pg1:"About us",pg2:"Services",pg3:"How we work",pg4:"Results",pg5:"Calculator",pg6:"Reviews",pg7:"Contacts",pd1:"Rodion, our team and why clients choose us",pd2:"CRM, AI, automation, sales, hiring and marketing",pd3:"Five steps, from audit to support",pd4:"Real cases and a system at work",pd5:"What routine costs you per year",pd6:"What clients say about working with us",tr0t:"Technical department",tr0p:"Rolls out CRM, builds bots and AI agents, and connects your software.",tr1t:"Recruiters and HR",tr1p:"Find and select people, and help newcomers settle into the team.",tr2t:"Coordinators",tr2p:"Take care of sales control and reporting: what’s done, what’s stuck and what comes next.",tr3t:"Marketers and SMM",tr3p:"Set up ads, run social media and track what brought in sales.",tr4t:"Operations director",tr4p:"Keeps deadlines and order, so every stage goes to plan.",tr5t:"Personal assistant",tr5p:"Arranges meeting times and makes sure no question gets lost.",nxL:"Next",teH:"The team you’ll get to know",teP:"We’ve been working as a brand for a year. We have 100+ successful cases behind us. We’re a young team of talented specialists, and Rodion built every department personally. As we work together, you’ll meet the people who run your project.",
  tmH:"You start with the owner. Then the team gets to work.",tmA:"Rodion, personally",tmB:"First call and audit",tmC:"Every new client talks to the owner first. Rodion gets to know your business himself and shows you where to start.",tmD:"The Kovach Corporation team",tmE:"Rollout and results",tmF:"Then talented specialists with deep experience take over. Each task is led by the person who knows it best.",
  title:"CRM Implementation, AI Bots & Business Automation | Kovach",
  desc:"We implement CRM systems, build AI chatbots, automate business processes and recruit people. Pilot first, payment later. Free 45-minute audit.",
@@ -1072,7 +1072,7 @@ en:{
  need:"Add a phone number or Telegram",
  needAll:"Please fill in every field",
  cons:"By sending this form you agree that we use your contact details to get back to you.",
- or:"Or write or call right now", mlT:"Email our assistants, who handle requests",
+ or:"Contact us",
  whyH:"Why us",
  idea:"Your idea",
  tick:["Automation and AI","Recruitment","Advice for owners and CEOs","Reporting that adds up","Sales team training","Marketing and paid ads","Social media","Integrations of any complexity"],
@@ -1148,7 +1148,7 @@ en:{
 fr:{
  resP:"Voici seulement nos exemples les plus importants et les plus marquants. Nous comptons 100+ projets réussis, mais toutes les entreprises n’autorisent pas la publication de leur histoire.",
  tmG:"Le propriétaire contrôle et accompagne personnellement tout le processus, du début à la fin.",
- pg0:"Accueil",pg1:"À propos",pg2:"Services",pg3:"Notre méthode",pg4:"Résultats",pg5:"Calculateur",pg6:"Avis",pd1:"Rodion, notre équipe et pourquoi nous choisir",pd2:"CRM, IA, automatisation, ventes, recrutement et marketing",pd3:"Cinq étapes, de l’audit au suivi",pd4:"Des cas réels et un système en action",pd5:"Ce que la routine vous coûte par an",pd6:"Ce que disent nos clients",tr0t:"Service technique",tr0p:"Met en place le CRM, crée des bots et des agents IA, relie vos logiciels entre eux.",tr1t:"Recruteurs et RH",tr1p:"Cherchent et sélectionnent les candidats, aident les nouveaux à s’intégrer.",tr2t:"Coordinateurs",tr2p:"Assurent le suivi des ventes et les rapports : ce qui est fait, ce qui bloque, la prochaine étape.",tr3t:"Marketing et réseaux sociaux",tr3p:"Règlent la publicité, animent les réseaux et mesurent ce qui a généré des ventes.",tr4t:"Directeur des opérations",tr4p:"Veille aux délais et à l’ordre pour que chaque étape suive le plan.",tr5t:"Assistant personnel",tr5p:"Organise les rendez-vous et veille à ce qu’aucune question ne se perde.",nxL:"Suite",teH:"L’équipe que vous allez rencontrer",teP:"Notre marque existe depuis un an. Nous avons 100+ projets réussis à notre actif. Nous sommes une jeune équipe de spécialistes talentueux, et Rodion a créé lui-même chaque service. Au fil du travail, vous ferez la connaissance de ceux qui mènent votre projet.",
+ pg0:"Accueil",pg1:"À propos",pg2:"Services",pg3:"Notre méthode",pg4:"Résultats",pg5:"Calculateur",pg6:"Avis",pg7:"Contact",pd1:"Rodion, notre équipe et pourquoi nous choisir",pd2:"CRM, IA, automatisation, ventes, recrutement et marketing",pd3:"Cinq étapes, de l’audit au suivi",pd4:"Des cas réels et un système en action",pd5:"Ce que la routine vous coûte par an",pd6:"Ce que disent nos clients",tr0t:"Service technique",tr0p:"Met en place le CRM, crée des bots et des agents IA, relie vos logiciels entre eux.",tr1t:"Recruteurs et RH",tr1p:"Cherchent et sélectionnent les candidats, aident les nouveaux à s’intégrer.",tr2t:"Coordinateurs",tr2p:"Assurent le suivi des ventes et les rapports : ce qui est fait, ce qui bloque, la prochaine étape.",tr3t:"Marketing et réseaux sociaux",tr3p:"Règlent la publicité, animent les réseaux et mesurent ce qui a généré des ventes.",tr4t:"Directeur des opérations",tr4p:"Veille aux délais et à l’ordre pour que chaque étape suive le plan.",tr5t:"Assistant personnel",tr5p:"Organise les rendez-vous et veille à ce qu’aucune question ne se perde.",nxL:"Suite",teH:"L’équipe que vous allez rencontrer",teP:"Notre marque existe depuis un an. Nous avons 100+ projets réussis à notre actif. Nous sommes une jeune équipe de spécialistes talentueux, et Rodion a créé lui-même chaque service. Au fil du travail, vous ferez la connaissance de ceux qui mènent votre projet.",
  tmH:"Vous commencez avec le propriétaire. L’équipe prend le relais.",tmA:"Rodion, en personne",tmB:"Premier échange et audit",tmC:"Chaque nouveau client parle d’abord au propriétaire. Rodion étudie lui-même votre activité et vous montre par où commencer.",tmD:"L’équipe Kovach Corporation",tmE:"Mise en place et résultat",tmF:"Ensuite, des spécialistes talentueux et très expérimentés prennent le relais. Chaque tâche est confiée à la personne qui la maîtrise le mieux.",
  title:"Intégration CRM, bots IA et automatisation | Kovach",
  desc:"Nous mettons en place votre CRM, créons des chatbots IA, automatisons vos processus et recrutons. D’abord un pilote, ensuite le paiement. Audit gratuit.",
@@ -1280,7 +1280,7 @@ fr:{
  need:"Indiquez un téléphone ou un Telegram",
  needAll:"Merci de remplir tous les champs",
  cons:"En envoyant ce formulaire, vous acceptez que nous utilisions vos coordonnées pour vous répondre.",
- or:"Ou écrivez-nous, appelez-nous dès maintenant", mlT:"L’e-mail de nos assistants, qui traitent les demandes",
+ or:"Contactez-nous",
  whyH:"Pourquoi nous",
  idea:"Votre idée",
  tick:["Automatisation et IA","Recrutement","Conseil aux dirigeants","Des rapports clairs","Formation des commerciaux","Marketing et publicité ciblée","Réseaux sociaux","Intégrations de toute complexité"],
@@ -1356,7 +1356,7 @@ fr:{
 de:{
  resP:"Hier sehen Sie nur die größten und eindrucksvollsten Beispiele. Insgesamt sind es 100+ erfolgreiche Projekte, aber nicht jede Firma erlaubt uns, ihre Geschichte zu veröffentlichen.",
  tmG:"Den gesamten Prozess kontrolliert und begleitet der Inhaber persönlich, von Anfang bis Ende.",
- pg0:"Start",pg1:"Über uns",pg2:"Leistungen",pg3:"Ablauf",pg4:"Ergebnisse",pg5:"Rechner",pg6:"Bewertungen",pd1:"Rodion, unser Team und warum man uns wählt",pd2:"CRM, KI, Automatisierung, Vertrieb, Recruiting und Marketing",pd3:"Fünf Schritte vom Audit bis zur Betreuung",pd4:"Echte Fälle und ein System im Einsatz",pd5:"Was Routine Sie pro Jahr kostet",pd6:"Was Kunden über die Arbeit mit uns sagen",tr0t:"Technische Abteilung",tr0p:"Führt CRM ein, baut Bots und KI-Agenten und verbindet Ihre Programme.",tr1t:"Recruiter und HR",tr1p:"Suchen und wählen Mitarbeitende aus und helfen Neuen beim Einstieg.",tr2t:"Koordination",tr2p:"Verantwortet Vertriebskontrolle und Berichte: was erledigt ist, wo es stockt und was als Nächstes kommt.",tr3t:"Marketing und SMM",tr3p:"Richten Werbung ein, betreuen Social Media und messen, was Verkäufe gebracht hat.",tr4t:"Operative Leitung",tr4p:"Hält Termine und Ordnung, damit jede Phase nach Plan läuft.",tr5t:"Persönliche Assistenz",tr5p:"Stimmt Termine ab und achtet darauf, dass keine Frage verloren geht.",nxL:"Weiter",teH:"Das Team, das Sie kennenlernen",teP:"Als Marke arbeiten wir seit einem Jahr. Hinter uns liegen 100+ erfolgreiche Projekte. Wir sind ein junges Team talentierter Fachleute, und jede Abteilung hat Rodion persönlich aufgebaut. Während der Arbeit lernen Sie die Menschen kennen, die Ihr Projekt führen.",
+ pg0:"Start",pg1:"Über uns",pg2:"Leistungen",pg3:"Ablauf",pg4:"Ergebnisse",pg5:"Rechner",pg6:"Bewertungen",pg7:"Kontakt",pd1:"Rodion, unser Team und warum man uns wählt",pd2:"CRM, KI, Automatisierung, Vertrieb, Recruiting und Marketing",pd3:"Fünf Schritte vom Audit bis zur Betreuung",pd4:"Echte Fälle und ein System im Einsatz",pd5:"Was Routine Sie pro Jahr kostet",pd6:"Was Kunden über die Arbeit mit uns sagen",tr0t:"Technische Abteilung",tr0p:"Führt CRM ein, baut Bots und KI-Agenten und verbindet Ihre Programme.",tr1t:"Recruiter und HR",tr1p:"Suchen und wählen Mitarbeitende aus und helfen Neuen beim Einstieg.",tr2t:"Koordination",tr2p:"Verantwortet Vertriebskontrolle und Berichte: was erledigt ist, wo es stockt und was als Nächstes kommt.",tr3t:"Marketing und SMM",tr3p:"Richten Werbung ein, betreuen Social Media und messen, was Verkäufe gebracht hat.",tr4t:"Operative Leitung",tr4p:"Hält Termine und Ordnung, damit jede Phase nach Plan läuft.",tr5t:"Persönliche Assistenz",tr5p:"Stimmt Termine ab und achtet darauf, dass keine Frage verloren geht.",nxL:"Weiter",teH:"Das Team, das Sie kennenlernen",teP:"Als Marke arbeiten wir seit einem Jahr. Hinter uns liegen 100+ erfolgreiche Projekte. Wir sind ein junges Team talentierter Fachleute, und jede Abteilung hat Rodion persönlich aufgebaut. Während der Arbeit lernen Sie die Menschen kennen, die Ihr Projekt führen.",
  tmH:"Sie beginnen mit dem Inhaber. Dann übernimmt das Team.",tmA:"Rodion, persönlich",tmB:"Kennenlernen und Audit",tmC:"Jeder neue Kunde spricht zuerst mit dem Inhaber. Rodion macht sich selbst ein Bild von Ihrem Unternehmen und zeigt, womit Sie anfangen.",tmD:"Das Team von Kovach Corporation",tmE:"Umsetzung und Ergebnis",tmF:"Danach übernehmen talentierte Fachleute mit viel Erfahrung. Jede Aufgabe führt, wer sie am besten beherrscht.",
  title:"CRM-Einführung, KI-Bots und Automatisierung | Kovach",
  desc:"Wir führen CRM-Systeme ein, entwickeln KI-Chatbots, automatisieren Geschäftsprozesse und finden Personal. Erst Pilot, dann Zahlung. Audit kostenlos.",
@@ -1488,7 +1488,7 @@ de:{
  need:"Bitte Telefon oder Telegram angeben",
  needAll:"Bitte alle Felder ausfüllen",
  cons:"Mit dem Absenden stimmen Sie zu, dass wir Ihre Kontaktdaten für die Antwort verwenden.",
- or:"Oder schreiben oder rufen Sie gleich an", mlT:"E-Mail an unser Assistenzteam, das Anfragen bearbeitet",
+ or:"Kontaktieren Sie uns",
  whyH:"Warum wir",
  idea:"Ihre Idee",
  tick:["Automatisierung und KI","Personalsuche","Beratung für Inhaber und CEOs","Klare Berichte","Schulung für Vertriebsteams","Marketing und Werbeanzeigen","Social Media","Integrationen jeder Komplexität"],
@@ -1564,7 +1564,7 @@ de:{
 pl:{
  resP:"To tylko największe i najciekawsze przykłady. Łącznie mamy 100+ udanych projektów, ale nie wszystkie firmy pozwalają publikować swoje historie.",
  tmG:"Cały proces od początku do końca osobiście kontroluje i prowadzi właściciel.",
- pg0:"Główna",pg1:"O nas",pg2:"Usługi",pg3:"Jak pracujemy",pg4:"Wyniki",pg5:"Kalkulator",pg6:"Opinie",pd1:"Rodion, nasz zespół i dlaczego my",pd2:"CRM, AI, automatyzacja, sprzedaż, rekrutacja i marketing",pd3:"Pięć kroków: od audytu do wsparcia",pd4:"Prawdziwe przypadki i system w działaniu",pd5:"Ile rutyna kosztuje Cię rocznie",pd6:"Co klienci mówią o pracy z nami",tr0t:"Dział techniczny",tr0p:"Wdraża CRM, tworzy boty i agentów AI, łączy Twoje programy.",tr1t:"Rekruterzy i HR",tr1p:"Szukają i wybierają ludzi, pomagają nowym osobom wejść do zespołu.",tr2t:"Koordynatorzy",tr2p:"Odpowiadają za kontrolę sprzedaży i raporty: co zrobione, co stoi i jaki jest następny krok.",tr3t:"Marketing i SMM",tr3p:"Ustawiają reklamy, prowadzą social media i liczą, co przyniosło sprzedaż.",tr4t:"Dyrektor operacyjny",tr4p:"Pilnuje terminów i porządku, żeby każdy etap szedł zgodnie z planem.",tr5t:"Asystent osobisty",tr5p:"Ustala terminy spotkań i dba, żeby żadne pytanie nie zginęło.",nxL:"Dalej",teH:"Zespół, który poznasz",teP:"Jako marka działamy od roku. Mamy za sobą 100+ udanych projektów. Jesteśmy młodym zespołem utalentowanych specjalistów, a każdy dział Rodion zbudował osobiście. W trakcie pracy na pewno poznasz ludzi, którzy prowadzą Twój projekt.",
+ pg0:"Główna",pg1:"O nas",pg2:"Usługi",pg3:"Jak pracujemy",pg4:"Wyniki",pg5:"Kalkulator",pg6:"Opinie",pg7:"Kontakt",pd1:"Rodion, nasz zespół i dlaczego my",pd2:"CRM, AI, automatyzacja, sprzedaż, rekrutacja i marketing",pd3:"Pięć kroków: od audytu do wsparcia",pd4:"Prawdziwe przypadki i system w działaniu",pd5:"Ile rutyna kosztuje Cię rocznie",pd6:"Co klienci mówią o pracy z nami",tr0t:"Dział techniczny",tr0p:"Wdraża CRM, tworzy boty i agentów AI, łączy Twoje programy.",tr1t:"Rekruterzy i HR",tr1p:"Szukają i wybierają ludzi, pomagają nowym osobom wejść do zespołu.",tr2t:"Koordynatorzy",tr2p:"Odpowiadają za kontrolę sprzedaży i raporty: co zrobione, co stoi i jaki jest następny krok.",tr3t:"Marketing i SMM",tr3p:"Ustawiają reklamy, prowadzą social media i liczą, co przyniosło sprzedaż.",tr4t:"Dyrektor operacyjny",tr4p:"Pilnuje terminów i porządku, żeby każdy etap szedł zgodnie z planem.",tr5t:"Asystent osobisty",tr5p:"Ustala terminy spotkań i dba, żeby żadne pytanie nie zginęło.",nxL:"Dalej",teH:"Zespół, który poznasz",teP:"Jako marka działamy od roku. Mamy za sobą 100+ udanych projektów. Jesteśmy młodym zespołem utalentowanych specjalistów, a każdy dział Rodion zbudował osobiście. W trakcie pracy na pewno poznasz ludzi, którzy prowadzą Twój projekt.",
  tmH:"Zaczynasz od właściciela. Dalej działa zespół.",tmA:"Rodion, osobiście",tmB:"Rozmowa i audyt",tmC:"Każdy nowy klient najpierw rozmawia z właścicielem. Rodion sam poznaje Twój biznes i pokazuje, od czego zacząć.",tmD:"Zespół Kovach Corporation",tmE:"Wdrożenie i efekt",tmF:"Potem do pracy ruszają utalentowani specjaliści z bogatym doświadczeniem. Każde zadanie prowadzi osoba, która zna je najlepiej.",
  title:"Wdrożenia CRM, boty AI i automatyzacja firm | Kovach",
  desc:"Wdrażamy CRM, tworzymy chatboty AI, automatyzujemy procesy biznesowe i rekrutujemy pracowników. Najpierw pilotaż, potem płatność. Bezpłatny audyt 45 min.",
@@ -1696,7 +1696,7 @@ pl:{
  need:"Podaj telefon lub Telegram",
  needAll:"Wypełnij, proszę, wszystkie pola",
  cons:"Wysyłając formularz, zgadzasz się na użycie danych kontaktowych w celu odpowiedzi.",
- or:"Albo od razu napisz lub zadzwoń", mlT:"E-mail do asystentów, którzy zajmują się zgłoszeniami",
+ or:"Skontaktuj się z nami",
  whyH:"Dlaczego my",
  idea:"Twój pomysł",
  tick:["Automatyzacja i AI","Rekrutacja pracowników","Doradztwo dla właścicieli i CEO","Porządek w raportach","Szkolenia handlowców","Marketing i reklamy","Social media","Integracje o dowolnej złożoności"],
@@ -1772,7 +1772,7 @@ pl:{
 es:{
  resP:"Estos son solo los ejemplos más grandes y destacados. En total tenemos 100+ casos de éxito, pero no todas las empresas permiten publicar su historia.",
  tmG:"El dueño supervisa y acompaña personalmente todo el proceso, de principio a fin.",
- pg0:"Inicio",pg1:"Nosotros",pg2:"Servicios",pg3:"Cómo trabajamos",pg4:"Resultados",pg5:"Calculadora",pg6:"Opiniones",pd1:"Rodion, nuestro equipo y por qué elegirnos",pd2:"CRM, IA, automatización, ventas, selección y marketing",pd3:"Cinco pasos, de la auditoría al soporte",pd4:"Casos reales y un sistema en acción",pd5:"Cuánto te cuesta la rutina al año",pd6:"Qué dicen los clientes de trabajar con nosotros",tr0t:"Departamento técnico",tr0p:"Implanta el CRM, crea bots y agentes de IA y conecta tus programas.",tr1t:"Selección y RR. HH.",tr1p:"Buscan y eligen a las personas y ayudan a los nuevos a integrarse.",tr2t:"Coordinación",tr2p:"Se ocupa del control de ventas y los informes: qué está hecho, qué está parado y cuál es el siguiente paso.",tr3t:"Marketing y redes sociales",tr3p:"Configuran la publicidad, llevan las redes y miden qué ha generado ventas.",tr4t:"Dirección de operaciones",tr4p:"Mantiene los plazos y el orden para que cada etapa siga el plan.",tr5t:"Asistencia personal",tr5p:"Coordina las reuniones y cuida de que ninguna pregunta se pierda.",nxL:"Siguiente",teH:"El equipo que vas a conocer",teP:"Como marca llevamos un año. Tenemos 100+ casos de éxito a nuestras espaldas. Somos un equipo joven de especialistas con talento, y Rodion creó personalmente cada departamento. Durante el trabajo conocerás a quienes llevan tu proyecto.",
+ pg0:"Inicio",pg1:"Nosotros",pg2:"Servicios",pg3:"Cómo trabajamos",pg4:"Resultados",pg5:"Calculadora",pg6:"Opiniones",pg7:"Contacto",pd1:"Rodion, nuestro equipo y por qué elegirnos",pd2:"CRM, IA, automatización, ventas, selección y marketing",pd3:"Cinco pasos, de la auditoría al soporte",pd4:"Casos reales y un sistema en acción",pd5:"Cuánto te cuesta la rutina al año",pd6:"Qué dicen los clientes de trabajar con nosotros",tr0t:"Departamento técnico",tr0p:"Implanta el CRM, crea bots y agentes de IA y conecta tus programas.",tr1t:"Selección y RR. HH.",tr1p:"Buscan y eligen a las personas y ayudan a los nuevos a integrarse.",tr2t:"Coordinación",tr2p:"Se ocupa del control de ventas y los informes: qué está hecho, qué está parado y cuál es el siguiente paso.",tr3t:"Marketing y redes sociales",tr3p:"Configuran la publicidad, llevan las redes y miden qué ha generado ventas.",tr4t:"Dirección de operaciones",tr4p:"Mantiene los plazos y el orden para que cada etapa siga el plan.",tr5t:"Asistencia personal",tr5p:"Coordina las reuniones y cuida de que ninguna pregunta se pierda.",nxL:"Siguiente",teH:"El equipo que vas a conocer",teP:"Como marca llevamos un año. Tenemos 100+ casos de éxito a nuestras espaldas. Somos un equipo joven de especialistas con talento, y Rodion creó personalmente cada departamento. Durante el trabajo conocerás a quienes llevan tu proyecto.",
  tmH:"Empiezas con el dueño. Después trabaja el equipo.",tmA:"Rodion, en persona",tmB:"Primera charla y auditoría",tmC:"Cada cliente nuevo habla primero con el dueño. Rodion estudia tu negocio personalmente y te muestra por dónde empezar.",tmD:"El equipo de Kovach Corporation",tmE:"Implantación y resultado",tmF:"Después toman el relevo especialistas con talento y amplia experiencia. Cada tarea la lleva quien mejor la conoce.",
  title:"Implementación de CRM, bots de IA y automatización | Kovach",
  desc:"Implementamos CRM, creamos chatbots de IA, automatizamos procesos y seleccionamos personal. Primero el piloto, después el pago. Auditoría gratis de 45 min.",
@@ -1904,7 +1904,7 @@ es:{
  need:"Indica un teléfono o Telegram",
  needAll:"Rellena todos los campos, por favor",
  cons:"Al enviar el formulario aceptas que usemos tus datos de contacto para responderte.",
- or:"O escríbenos o llámanos ahora mismo", mlT:"Correo de nuestros asistentes, que gestionan las solicitudes",
+ or:"Contáctanos",
  whyH:"Por qué nosotros",
  idea:"Tu idea",
  tick:["Automatización e IA","Selección de personal","Asesoría para dueños y CEO","Informes que cuadran","Formación de comerciales","Marketing y publicidad","Redes sociales","Integraciones de cualquier complejidad"],
@@ -2029,15 +2029,17 @@ fetch(REVIEW_OUT).then(r=>r.json()).then(j=>{if(Array.isArray(j.reviews)){live=j
 $('#lang').onchange=e=>{draw(e.target.value);try{localStorage.setItem('lang',e.target.value)}catch(x){}};
 
 /* разделы: кнопка меню открывает раздел, «назад» в браузере работает */
-function mark(){const v=document.documentElement.dataset.view,m=[...$('#menu').children],i=m.findIndex(a=>viewOf(a.hash)==v),n=m[(i+1)%m.length];
+function mark(){const v=document.documentElement.dataset.view,m=[...$('#menu').children].filter(a=>a.hash!='#contacts'),i=m.findIndex(a=>viewOf(a.hash)==v),n=m[(i+1)%m.length];
  m.forEach((a,k)=>k==i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const c=m[Math.max(i,0)],r=$('#menu');r.scrollLeft=c.offsetLeft-(r.clientWidth-c.offsetWidth)/2;
  const last=v=='reviews';$('#nx').hash=last?'#start':n.hash;$('#nx b').textContent=last?t.cta:n.textContent}
 function go(){const h=location.hash,v=viewOf(h),x=h.length>1&&document.getElementById(h.slice(1));document.documentElement.dataset.view=v;mark();
  if(x&&x.matches('.tpc'))x.open=true;
- if(x&&v!='home'&&!x.matches('[data-first],dialog,form'))x.scrollIntoView({behavior:'instant',block:'start'});else scrollTo({top:0,behavior:'instant'})}
+ if(h=='#contacts')toContacts('instant');else if(x&&v!='home'&&!x.matches('[data-first],dialog,form'))x.scrollIntoView({behavior:'instant',block:'start'});else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',go);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash){e.preventDefault();go()}});
+/* «Контакты» прокручивает вниз и не меняет открытый раздел */
+const toContacts=b=>$('#contacts').scrollIntoView({behavior:b,block:'center'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash=='#contacts'){e.preventDefault();toContacts(matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth')}else if(a&&a.hash==location.hash){e.preventDefault();go()}});
 if(location.hash)addEventListener('load',go);
 
 /* отделы: было и стало */
