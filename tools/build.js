@@ -168,6 +168,9 @@ for (const l of POLICY_LANGS) {
   write(policyUrl(l) + 'index.html', simple({ lang: l, title: `${title} | Kovach Corporation`, body: `${nav}\n${body}`, head }));
 }
 write('404.html', simple({ lang: 'uk', title: '404', body: `<h1>404</h1><p><a href="/">${NOT_FOUND.uk}</a></p><p lang="en"><a href="/en/">${NOT_FOUND.en}</a></p>`, head: '<meta name="robots" content="noindex">\n' }));
+// ключ IndexNow: подтверждает Bing и другим поисковикам, что адреса прислал сам сайт (ключ открытый)
+const INDEXNOW = 'a911aee3f0a899cc0abf1f0fb40bdc70';
+write(INDEXNOW + '.txt', INDEXNOW);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const addresses = [home, ...Object.keys(service.SLUG).map(k => l => svcUrl(l, k))];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
