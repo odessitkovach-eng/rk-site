@@ -121,7 +121,7 @@ ${alternates(LANGS, home)}
     forms++;
     return swap(form, /<button class="btn send"[^>]*>[^<]*<\/button>/, b => `${b}<p class="agree">${esc(CONSENT[l]).replace(/\{(.+)\}/, `<a href="${policyUrl(l)}" target="_blank" rel="noopener">$1</a>`)}</p>`);
   });
-  if (forms !== 3) throw new Error('Ожидались 3 формы с контактом, найдено ' + forms);
+  if (forms !== 2) throw new Error('Ожидались 2 формы с контактом, найдено ' + forms);
   h = swap(h, /(<div class="fin">[\s\S]*?)<\/div>/, (_, a) => `${a}${link}</div>`);
   for (const [id, html] of Object.entries(lists)) h = swap(h, new RegExp(`(<\\w+[^>]*id="${id}"[^>]*>)(?=</)`), (_, a) => a + html);
   return h;
