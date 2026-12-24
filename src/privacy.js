@@ -1,11 +1,11 @@
 // Политика конфиденциальности от имени физического лица. Юрист её не проверял.
-const CONTACTS = 'Telegram <a href="https://t.me/kovach_rodion">@kovach_rodion</a>, <a href="tel:+380985026893">+380 98 502 68 93</a>, <!--email_off--><a href="mailto:info@kovachcorp.com">info@kovachcorp.com</a><!--/email_off-->';
+const CONTACTS = 'Telegram <a href="https://t.me/assistant_kovachcorp">@assistant_kovachcorp</a>, <!--email_off--><a href="mailto:info@kovachcorp.com">info@kovachcorp.com</a><!--/email_off-->';
 
 const P = {
   uk: {
     title: 'Політика конфіденційності',
     lead: 'Коротко: ви залишаєте контакт, щоб ми з вами зв’язалися. Ми не продаємо ваші дані й видалимо їх на ваше прохання.',
-    updated: 'Оновлено 24 грудня 2026 року.',
+    updated: 'Оновлено 25 грудня 2026 року.',
     parts: [
       ['Хто відповідає за дані', `<p>Володілець даних: фізична особа Родіон Ковач, Одеса, Україна. Kovach Corporation це назва його проєкту. Зв’язок: ${CONTACTS}.</p>`],
       ['Які дані ми отримуємо', `<ul><li><b>Заявка:</b> телефон або Telegram, а також ім’я й опис задачі, якщо ви їх вкажете.</li><li><b>Відгук:</b> компанія, сфера, ім’я, посада, текст і контакт. Контакт не публікуємо.</li><li><b>Разом із формою:</b> адреса й мова сторінки, сайт, з якого ви прийшли, і рекламні мітки з посилання.</li><li><b>Автоматично:</b> IP-адреса, тип браузера й час запиту. Їх бачать хостинг сайту та наш сервер, який приймає форми й віддає сторінці курс валют і відгуки.</li></ul>`],
@@ -23,7 +23,7 @@ const P = {
   en: {
     title: 'Privacy policy',
     lead: 'In short: you leave a contact so we can get back to you. We do not sell your data, and we delete it if you ask.',
-    updated: 'Updated 24 December 2026.',
+    updated: 'Updated 25 December 2026.',
     parts: [
       ['Who is responsible for your data', `<p>Data controller: Rodion Kovach, an individual based in Odesa, Ukraine. Kovach Corporation is the name of his project. Contact: ${CONTACTS}.</p>`],
       ['What we receive', `<ul><li><b>Request:</b> your phone number or Telegram, plus your name and a description of the task if you add them.</li><li><b>Review:</b> company, industry, name, role, text and contact. We do not publish the contact.</li><li><b>Sent with a form:</b> page address and language, the site you came from and campaign tags from the link.</li><li><b>Automatically:</b> IP address, browser type and time of the request. The site host sees them, and so does our server, which receives the forms and supplies exchange rates and reviews to the page.</li></ul>`],
@@ -41,7 +41,7 @@ const P = {
   ru: {
     title: 'Политика конфиденциальности',
     lead: 'Коротко: вы оставляете контакт, чтобы мы с вами связались. Мы не продаём ваши данные и удалим их по вашей просьбе.',
-    updated: 'Обновлено 24 декабря 2026 года.',
+    updated: 'Обновлено 25 декабря 2026 года.',
     parts: [
       ['Кто отвечает за данные', `<p>Владелец данных: физическое лицо Родион Ковач, Одесса, Украина. Kovach Corporation это название его проекта. Связь: ${CONTACTS}.</p>`],
       ['Какие данные мы получаем', `<ul><li><b>Заявка:</b> телефон или Telegram, а также имя и описание задачи, если вы их укажете.</li><li><b>Отзыв:</b> компания, сфера, имя, должность, текст и контакт. Контакт не публикуем.</li><li><b>Вместе с формой:</b> адрес и язык страницы, сайт, с которого вы пришли, и рекламные метки из ссылки.</li><li><b>Автоматически:</b> IP-адрес, тип браузера и время запроса. Их видят хостинг сайта и наш сервер, который принимает формы и отдаёт странице курс валют и отзывы.</li></ul>`],

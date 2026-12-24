@@ -254,8 +254,7 @@ dialog .top{display:flex;justify-content:space-between;gap:20px;align-items:star
 .fab.off{transform:translateY(90px);opacity:0;visibility:hidden}
 .fab a{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(30,20,70,.5);animation:bob 3.2s ease-in-out infinite}
 .fab a::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;z-index:-1;animation:wave 2.6s ease-out infinite}
-.fab svg{width:29px;height:29px;display:block}.fab .tg{background:#1f8fce}.fab .tg svg{margin-left:-3px}.fab a{border:2.5px solid #fff}.fab a::before{inset:-2.5px}.fab .tel{background:var(--ink);color:var(--peach);animation-delay:-1.6s}.fab .tel::before{animation-delay:-1.3s}
-.fab .tel svg{animation:ring 2.6s ease-in-out infinite}
+.fab svg{width:29px;height:29px;display:block}.fab .tg{background:#1f8fce}.fab .tg svg{margin-left:-3px}.fab a{border:2.5px solid #fff}.fab a::before{inset:-2.5px}.fab .mail{background:var(--ink);color:var(--peach);animation-delay:-1.6s}.fab .mail::before{animation-delay:-1.3s}
 @keyframes bob{50%{transform:translateY(-5px)}}@keyframes wave{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.55);opacity:0}}
 @keyframes ring{0%,55%,100%{transform:none}60%,72%,84%{transform:rotate(-16deg)}66%,78%,90%{transform:rotate(16deg)}}
 @media(max-width:1440px){.tagl{font-size:18.5px}}@media(min-width:1600px){.tagl{font-size:26px}}
@@ -372,7 +371,7 @@ html[data-view=start] .nx{display:none}
 @media(max-width:560px){.exp{gap:10px}.exp li{padding:14px 16px 16px;border-radius:20px}.exp b{font-size:clamp(19px,5.4vw,22px)}.exp span{font-size:15px;line-height:1.3;display:block;margin-top:4px}}
 /* ===== первый экран, подбор услуги, пилот, страницы услуг (2026-12-25) ===== */
 /* кнопки связи: на компьютере на полях, на телефоне панель, текст не закрывают */
-.end{padding-bottom:28px}.fab .fabA{display:none}.fab a,.fab a::before,.fab .tel svg{animation:none}.fab a::before{display:none}
+.end{padding-bottom:28px}.fab .fabA{display:none}.fab a,.fab a::before{animation:none}.fab a::before{display:none}
 @media(min-width:1121px){body:has(.ck:not([hidden])){padding-bottom:51px}.fab{top:46%;bottom:auto;right:calc((var(--g) - 46px)/2);flex-direction:column;gap:10px}.fab a{width:46px;height:46px;border:0}.fab svg{width:23px;height:23px}.fab.off{transform:none}}
 @media(max-width:1120px){.nav .btn,.nav.past .btn{display:none}.nav.past .tagl{display:flex}.nav .lang,.nav.past .lang{margin-left:0}
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}body:has(.ck:not([hidden])){padding-bottom:116px}
@@ -417,7 +416,7 @@ html[data-view=start] .nx{display:none}
 
 /* ссылки на страницы услуг, контакты */
 .pgl{display:block;margin-top:14px}.pgl a,.lnk{display:block;width:fit-content;padding:7px 0;font-weight:600;text-decoration-thickness:2px;text-decoration-color:var(--peach);text-underline-offset:6px}.lnk{margin-top:10px}#topic-automation .pgl a{text-decoration-color:var(--ink)}
-.about .txt .ownc{margin-top:14px;font-size:17px}.ownc a{font-weight:600;white-space:nowrap}
+
 .big .ownl{margin-top:18px}.big .ownl a{font-size:16.5px;letter-spacing:0;white-space:normal;font-weight:500;text-decoration:underline;text-underline-offset:5px}
 .svl{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(28px,3.4vw,50px);padding-top:20px;border-top:1px solid var(--line)}.svl a{padding:7px 0;text-decoration:none;font-weight:500}.svl a:hover{color:var(--peach)}.svl+.fin{margin-top:16px}
 @media(max-width:560px){.svl{flex-direction:column}.big a{white-space:normal;overflow-wrap:anywhere}.big div>a[href*=assistant_]{font-size:clamp(22px,6.6vw,28px)}}

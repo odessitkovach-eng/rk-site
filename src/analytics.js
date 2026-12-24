@@ -83,7 +83,7 @@ function sign(a){try{if(a.dataset.ka===a.href)return;const x=source(),u=new URL(
 const once={},first=(k,p)=>{if(!once[k]&&live){once[k]=1;ev(k,p)}};
 const place=e=>{const s=e.closest('.fab,dialog,footer,section');return !s?'top':s.id||s.classList[0]||s.tagName.toLowerCase()};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
- if(/^https:\/\/t\.me\//.test(h)){ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('tel:'))ev('phone_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form');else if(/^\/([a-z]{2}\/)?[a-z-]{5,}\//.test(h))ev('service_open',{service:h.split('/').filter(Boolean).pop(),place:place(a)})},true);
+ if(/^https:\/\/t\.me\//.test(h)){ev('telegram_click',{place:place(a)});meta('Contact','telegram')}else if(h.startsWith('mailto:'))ev('email_click',{place:place(a)});else if(a.id=='save')ev('calc_to_form');else if(/^\/([a-z]{2}\/)?[a-z-]{5,}\//.test(h))ev('service_open',{service:h.split('/').filter(Boolean).pop(),place:place(a)})},true);
 // метки рекламы не теряются при переходе на страницу услуги и обратно
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/"]');if(a&&location.search&&!a.search)a.search=location.search},true);
 // подпись после обработчиков страницы: кнопки у форм сами ставят свой текст в момент нажатия

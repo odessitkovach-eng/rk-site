@@ -19,9 +19,9 @@ function business({ l, t, site, home, svc, og }) {
   const catalog = Object.keys(SLUG).map(k => ({ '@type': 'Service', '@id': `${site}${svc(l, k)}#service`, name: TEXT[l].pages[k].name, url: site + svc(l, k), offers: offers(l, k) }));
   catalog.push({ '@type': 'Service', name: t.s5t, url: `${site}${home(l)}#topic-marketing`, offers: [offer('', 400)] });
   return { '@type': 'ProfessionalService', '@id': site + '/#business', name: 'Kovach Corporation', alternateName: 'Ko&Co', url: site + home(l), description: t.desc, logo: site + '/logo.png', image: site + og,
-    email: 'info@kovachcorp.com', telephone: '+380985026893', address: { '@type': 'PostalAddress', addressLocality: { uk: 'Одеса', ru: 'Одесса' }[l] || 'Odesa', addressCountry: 'UA' },
+    email: 'info@kovachcorp.com', address: { '@type': 'PostalAddress', addressLocality: { uk: 'Одеса', ru: 'Одесса' }[l] || 'Odesa', addressCountry: 'UA' },
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'assistant@kovachcorp.com', url: 'https://t.me/assistant_kovachcorp', availableLanguage: Object.keys(TEXT) },
-    sameAs: ['https://t.me/assistant_kovachcorp'], founder: { '@type': 'Person', name: t.f1, jobTitle: t.r1, sameAs: 'https://t.me/kovach_rodion' }, priceRange: '$250+',
+    sameAs: ['https://t.me/assistant_kovachcorp'], founder: { '@type': 'Person', name: t.f1, jobTitle: t.r1 }, priceRange: '$250+',
     hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pg2, itemListElement: catalog } };
 }
 
@@ -61,7 +61,7 @@ module.exports = { SLUG, TEXT, business, page({ l, key, t, home, url, head, asse
   const toHome = s => s.replace(/href="#(?!contacts|start)([\w-]*)"/g, (_, id) => `href="${url.home}${id === 'top' ? '' : '#' + id}"`).replace(/href="#start"/g, `href="${url.home}#start"`);
   const nav = toHome(cut(/<nav class="nav">[\s\S]*?<\/nav>/)).replace('<div class="lang">', `<div class="lang" data-c="${l === 'uk' ? 'UA' : l.toUpperCase()}">`).replace('aria-label="Language"', `aria-label="${esc(t.menu)}"`);
   const menu = toHome(cut(/<nav class="menu"[\s\S]*?<\/nav>/)).replace('data-i="pg2"', 'aria-current="page" data-i="pg2"');
-  const fab = toHome(cut(/<div class="fab" id="fab">[\s\S]*?<\/div>/)).replace('id="fabT"', `id="fabT" aria-label="${esc(t.write)}" title="${esc(t.write)}"`).replace('id="fabC"', `id="fabC" aria-label="${esc(t.call)}" title="${esc(t.call)}"`);
+  const fab = toHome(cut(/<div class="fab" id="fab">[\s\S]*?<\/div>/)).replace('id="fabT"', `id="fabT" aria-label="${esc(t.write)}" title="${esc(t.write)}"`).replace('id="fabM"', `id="fabM" aria-label="${esc(t.mail)}" title="${esc(t.mail)}"`);
   const footer = toHome(cut(/<footer class="end">[\s\S]*?<\/footer>/)).replace(/(<div class="metal" data-metal="end"[^>]*>)<\/div>/, `$1<img alt="" loading="lazy" src="${assets.img}"></div>`);
   const form = cut(/<form id="lead"[\s\S]*?<\/form>/).replace(/(id="send">)/, `$1${esc(t.s1)}`).replace(/(id="tip">)/, `$1${esc(t.tp1)}`).replace('<textarea ', `<textarea placeholder="${esc(t.fCp)}" `);
   const ok = cut(/<p class="done" id="leadOk"[\s\S]*?<\/p>/), top = cut(/<dialog id="ideaD"[\s\S]*?<\/div>/);
