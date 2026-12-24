@@ -118,7 +118,7 @@ function page(l, lists = {}, og = '') {
   h = swap(h, /<title>[^<]*<\/title>/, () => `<title>${esc(t.title)}</title>`);
   h = swap(h, /<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(t.desc)}">`);
   h = swap(h, `<option value="${l}">`, `<option value="${l}" selected>`);
-  const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Kovach Corporation', alternateName: 'Ko&Co', url, description: t.desc, logo: SITE + '/logo.png', image: SITE + og, telephone: '+380985026893', sameAs: ['https://t.me/kovach_rodion'], founder: { '@type': 'Person', name: t.f1 }, availableLanguage: LANGS };
+  const org = { '@context': 'https://schema.org', ...service.business({ l, t, site: SITE, home, svc: svcUrl, og }) };
   h = swap(h, /<link rel="icon"[^>]*>/, () => `${meta(l, home, t.title, t.desc, og)}
 <link rel="preload" as="image" href="${images[0]}">
 <script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`);
@@ -228,6 +228,7 @@ ${addresses.flatMap(url => {
         const p = service.TEXT[l].pages[key];
         write(svcUrl(l, key) + 'index.html', service.page({ l, key, t, home: html,
           url: { site: SITE, home: home(l), svc: k => svcUrl(l, k) },
+          business: service.business({ l, t, site: SITE, home, svc: svcUrl, og }),
           head: `<meta name="theme-color" content="${vars.sea}">\n${meta(l, x => svcUrl(x, key), p.title, p.desc, og)}`,
           assets: { css: cssFile, js: serviceFile, analytics: analyticsFile, img: images[0] } }));
       }

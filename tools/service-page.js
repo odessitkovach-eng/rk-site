@@ -8,6 +8,23 @@ const PILOT = ['calls', 'crm', 'bots'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const li = (a, f) => a.map(f).join('');
 
+// данные для поисковиков: минимальная цена в долларах
+const offer = (name, min, url, unit) => ({ '@type': 'Offer', ...(name && { name }), ...(url && { url }), priceSpecification: { '@type': unit ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'USD', ...(unit ? { price: min, unitText: unit } : { minPrice: min }) } });
+const offers = (l, key) => {
+  const p = TEXT[l].pages[key];
+  return key === 'calls' ? p.price.map((r, i) => offer(r[0], CALLS[i], '', i === 2 && r[1])) : p.from.map((n, i) => offer(n, FROM[key][i]));
+};
+// агентство: одна запись с постоянным @id на всех страницах
+function business({ l, t, site, home, svc, og }) {
+  const catalog = Object.keys(SLUG).map(k => ({ '@type': 'Service', '@id': `${site}${svc(l, k)}#service`, name: TEXT[l].pages[k].name, url: site + svc(l, k), offers: offers(l, k) }));
+  catalog.push({ '@type': 'Service', name: t.s5t, url: `${site}${home(l)}#topic-marketing`, offers: [offer('', 400)] });
+  return { '@type': 'ProfessionalService', '@id': site + '/#business', name: 'Kovach Corporation', alternateName: 'Ko&Co', url: site + home(l), description: t.desc, logo: site + '/logo.png', image: site + og,
+    email: 'info@kovachcorp.com', telephone: '+380985026893', address: { '@type': 'PostalAddress', addressLocality: { uk: 'Одеса', ru: 'Одесса' }[l] || 'Odesa', addressCountry: 'UA' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'assistant@kovachcorp.com', url: 'https://t.me/assistant_kovachcorp', availableLanguage: Object.keys(TEXT) },
+    sameAs: ['https://t.me/assistant_kovachcorp'], founder: { '@type': 'Person', name: t.f1, jobTitle: t.r1, sameAs: 'https://t.me/kovach_rodion' }, priceRange: '$250+',
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pg2, itemListElement: catalog } };
+}
+
 const VIZ = {
   calls: v => `<div class="v-call"><header><b>${v[0]}</b><span>${v[1]}</span></header>
 <ul>${li(v.slice(2, 5), x => `<li>${x}</li>`)}<li class="n">${v[5]}</li></ul><p><b>${v[6]}</b>${v[7]}</p></div>`,
@@ -38,7 +55,7 @@ ${key === 'crm' ? thesis : ''}<section class="spp" id="price"><div class="in">${
 }
 
 // home: готовая главная на этом языке; head: общие строки <head>; assets: {css, js, analytics, img}
-module.exports = { SLUG, TEXT, page({ l, key, t, home, url, head, assets }) {
+module.exports = { SLUG, TEXT, business, page({ l, key, t, home, url, head, assets, business }) {
   const cut = re => { const m = re.exec(home); if (!m) throw new Error('На главной не найдено: ' + re); return m[0]; };
   const p = TEXT[l].pages[key];
   const toHome = s => s.replace(/href="#(?!contacts|start)([\w-]*)"/g, (_, id) => `href="${url.home}${id === 'top' ? '' : '#' + id}"`).replace(/href="#start"/g, `href="${url.home}#start"`);
@@ -50,7 +67,8 @@ module.exports = { SLUG, TEXT, page({ l, key, t, home, url, head, assets }) {
   const ok = cut(/<p class="done" id="leadOk"[\s\S]*?<\/p>/), top = cut(/<dialog id="ideaD"[\s\S]*?<\/div>/);
   const self = `${url.site}${url.svc(key)}`;
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Service', name: p.name, description: p.desc, url: self, provider: { '@type': 'ProfessionalService', name: 'Kovach Corporation', url: url.site + '/' } },
+    { '@type': 'Service', '@id': self + '#service', name: p.name, description: p.desc, url: self, offers: offers(l, key), provider: { '@id': business['@id'] } },
+    { ...business, hasOfferCatalog: undefined },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kovach Corporation', item: url.site + url.home }, { '@type': 'ListItem', position: 2, name: p.name, item: self }] },
     { '@type': 'FAQPage', mainEntity: p.faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }] };
   const data = { slug: SLUG[key], name: p.name, uk: TEXT.uk.pages[key].name, hello: t.mA, need: t.need, sending: t.sending, err: t.err };
