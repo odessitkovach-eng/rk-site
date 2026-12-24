@@ -54,7 +54,7 @@ ${key === 'crm' ? thesis : ''}<section class="spp" id="price"><div class="in">${
 </main>`;
 }
 
-// home: готовая главная на этом языке; head: общие строки <head>; assets: {css, js, analytics, img}
+// home: готовая главная на этом языке; head: общие строки <head>; assets: {css, js, mail, analytics, img}
 module.exports = { SLUG, TEXT, business, page({ l, key, t, home, url, head, assets, business }) {
   const cut = re => { const m = re.exec(home); if (!m) throw new Error('На главной не найдено: ' + re); return m[0]; };
   const p = TEXT[l].pages[key];
@@ -97,6 +97,7 @@ ${top}
 </dialog>
 <script type="application/json" id="svc">${json(data)}</script>
 <script defer src="${assets.js}"></script>
+<script defer src="${assets.mail}"></script>
 <script defer src="${assets.analytics}"></script>
 </body>
 </html>

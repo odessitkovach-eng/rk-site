@@ -77,8 +77,8 @@ const analytics = fs.readFileSync(path.join(SRC, 'analytics.js'), 'utf8');
 // сервис без ID выключен и в политике не упоминается
 const has = id => new RegExp(`const ${id} = "[^"]+"`).test(analytics);
 const enabled = { ga: has('GA_ID'), clarity: has('CLARITY_ID'), ads: has('META_ID') };
-const analyticsFile = asset('analytics.js', analytics), serviceFile = asset('service.js', fs.readFileSync(path.join(SRC, 'service.js')));
-src = swap(patchForm(src), '</body>', `<script defer src="${analyticsFile}"></script>\n</body>`);
+const analyticsFile = asset('analytics.js', analytics), serviceFile = asset('service.js', fs.readFileSync(path.join(SRC, 'service.js'))), mailFile = asset('mail.js', fs.readFileSync(path.join(SRC, 'mail.js')));
+src = swap(patchForm(src), '</body>', `<script defer src="${mailFile}"></script>\n<script defer src="${analyticsFile}"></script>\n</body>`);
 
 // язык задаёт адрес страницы, переключатель ведёт на другую страницу и сохраняет метки
 src = swap(src, /function pick\(\)\{[\s\S]*?\n(?=const lab=)/, 'const pick=()=>document.documentElement.lang;\n');
@@ -165,7 +165,7 @@ for (const l of POLICY_LANGS) {
   const { title, body } = policy(l, enabled);
   const nav = `<nav><a href="${home(l)}">Kovach Corporation</a>${POLICY_LANGS.filter(x => x !== l).map(x => `<a href="${policyUrl(x)}" hreflang="${x}">${{ uk: 'Українська', en: 'English', ru: 'Русский' }[x]}</a>`).join('')}</nav>`;
   const head = `<link rel="canonical" href="${SITE}${policyUrl(l)}">\n${alternates(POLICY_LANGS, policyUrl)}\n<meta name="robots" content="noindex,follow">\n`;
-  write(policyUrl(l) + 'index.html', simple({ lang: l, title: `${title} | Kovach Corporation`, body: `${nav}\n${body}`, head }));
+  write(policyUrl(l) + 'index.html', simple({ lang: l, title: `${title} | Kovach Corporation`, body: `${nav}\n${body}\n<script defer src="${mailFile}"></script>`, head }));
 }
 write('404.html', simple({ lang: 'uk', title: '404', body: `<h1>404</h1><p><a href="/">${NOT_FOUND.uk}</a></p><p lang="en"><a href="/en/">${NOT_FOUND.en}</a></p>`, head: '<meta name="robots" content="noindex">\n' }));
 // ключ IndexNow: подтверждает Bing и другим поисковикам, что адреса прислал сам сайт (ключ открытый)
@@ -233,7 +233,7 @@ ${addresses.flatMap(url => {
           url: { site: SITE, home: home(l), svc: k => svcUrl(l, k) },
           business: service.business({ l, t, site: SITE, home, svc: svcUrl, og }),
           head: `<meta name="theme-color" content="${vars.sea}">\n${meta(l, x => svcUrl(x, key), p.title, p.desc, og)}`,
-          assets: { css: cssFile, js: serviceFile, analytics: analyticsFile, img: images[0] } }));
+          assets: { css: cssFile, js: serviceFile, mail: mailFile, analytics: analyticsFile, img: images[0] } }));
       }
     }
   } finally { await browser.close(); server.close(); }
